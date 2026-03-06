@@ -28,12 +28,38 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [otpSent, setOtpSent] = useState(false);
 
   useEffect(() => {
-    if (authMethod === 'phone' && !window.recaptchaVerifier) {
-      window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-        'size': 'invisible',
-      });
+    if (isOpen && authMethod === 'phone') {
+      // Clean up any existing verifier before creating a new one
+      if (window.recaptchaVerifier) {
+        try { window.recaptchaVerifier.clear(); } catch (_) {}
+        window.recaptchaVerifier = null;
+      }
+
+      // Small delay to ensure the DOM element exists
+      const timer = setTimeout(() => {
+        const container = document.getElementById('recaptcha-container');
+        if (container) {
+          window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            'size': 'invisible',
+          });
+        }
+      }, 100);
+
+      return () => clearTimeout(timer);
     }
-  }, [authMethod]);
+  }, [isOpen, authMethod]);
+
+  // Cleanup on close
+  useEffect(() => {
+    if (!isOpen) {
+      if (window.recaptchaVerifier) {
+        try { window.recaptchaVerifier.clear(); } catch (_) {}
+        window.recaptchaVerifier = null;
+      }
+      setOtpSent(false);
+      setError('');
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
