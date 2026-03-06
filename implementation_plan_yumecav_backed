@@ -1,0 +1,50 @@
+# E-Commerce Architecture & Integration Roadmap
+
+## Clarifications & Architecture Decisions
+
+### 1. Supabase vs Firebase Auth (The Phone Auth Issue)
+**You are absolutely right. Supabase requires a paid third-party provider like Twilio for Phone Auth.** Firebase, on the other hand, provides a generous free tier for SMS verification out of the box (10k/month).
+**New Decision:** We will use **Firebase Auth** for authentication (Email & Phone) and **Supabase** for the database.
+*How we bridge them:* When the backend creates an order in Supabase, the frontend will pass the secure Firebase `idToken` to the backend. The backend verifies the token and uses the Firebase UID to save/fetch orders for that user in Supabase.
+
+### 2. Frontend vs Backend Data & Payment Safety
+Currently, your app defines products in [constants.ts](file:///c:/Users/91911/yumecav.in-site/constants.ts) (Frontend). If the frontend sends the price to Razorpay directly, a hacker can change the price to ₹0.
+**How to make it safe:** 
+- The frontend will send the *cart items (Product IDs and quantities)* to the backend, NOT the final price.
+- The `server` (Backend) will also have a copy of your product prices (or fetch them from a secure database).
+- The Backend calculates the true total by looking up the prices for those IDs, and *then* asks Razorpay for an order amount. The frontend can never manipulate the final amount this way!
+
+### 3. How to Give Products their IDs?
+Right now, you likely have an array in [constants.ts](file:///c:/Users/91911/yumecav.in-site/constants.ts) like `{ id: 1, name: "Sticker", price: 300 }`. 
+That `id` (e.g., `1`, `poster-01`, etc.) is what we save into the `order_items` table. You assign these IDs yourself in your codebase. As long as the ID in the frontend matches the ID the backend expects, the system knows exactly what was ordered.
+
+---
+
+## Step-by-Step Roadmap (Firebase Auth + Express Backend + Supabase DB)
+
+### Phase 1: Authentication (Firebase)
+1. **Initialize Firebase**: Set up your project and add your web config to the frontend. Enable Phone + Email Auth.
+2. **Build Auth UI**: Create a Login/Signup Modal in React that allows users to authenticate via Firebase. Implement the `useAuth` hook.
+
+### Phase 2: Building the Secure Backend Wrapper (Express.js)
+1. Create a `server` folder (Node.js/Express).
+2. Create mapping of Product IDs to Prices on the backend (e.g., a simple `products.json` file or hardcoded constants in the server to verify cart totals safely).
+3. Setup secure `.env` variables for Razorpay, Shiprocket, and Supabase Service Keys.
+
+### Phase 3: Database setup (Supabase)
+1. Create the tables in Supabase:
+   - `users`: (firebase_uid, email, phone, created_at)
+   - `orders`: (id, user_id (mapped to firebase_uid), total_amount, status, shipping_details, razorpay_order_id)
+   - `order_items`: (id, order_id, product_id, quantity, price)
+
+### Phase 4: Payment Gateway (Razorpay) Connection
+1. Frontend sends Cart (Item IDs & quantities) + Firebase token to Backend `/create-order` endpoint.
+2. Backend verifies Firebase token -> Calculates true cart total -> Calls Razorpay -> Returns Razorpay Order ID.
+3. Frontend completes Razorpay flow. Razorpay sends a Webhook to Backend. Backend marks order as `PAID` in Supabase.
+
+### Phase 5: User Accounts UI
+1. Build a route in React `/account` to fetch order history.
+2. The frontend asks the backend for orders, passing the Firebase Token so they only get their own data.
+
+### Phase 6: Shipping Integration
+1. Once order is `PAID`, Backend automatically calls Shiprocket API with user's shipping details.

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Search, Grid, ShoppingCart } from 'lucide-react';
+import { Menu, X, Search, Grid, ShoppingCart, User as UserIcon } from 'lucide-react';
 import { useCart } from '../CartContext';
-
+import { useAuth } from '../AuthContext';
+import AuthModal from './AuthModal';
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -10,8 +11,10 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { cartItems, setIsCartOpen } = useCart();
+  const { user, logout } = useAuth();
   const cartCount = cartItems.reduce(
   (sum, item) => sum + item.quantity,
   0
@@ -63,6 +66,16 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection }) => {
               <Search className="w-5 h-5 group-hover:scale-110 transition-transform" />
             </button>
 
+            {/* Auth Button */}
+            <button 
+              onClick={() => user ? logout() : setIsAuthModalOpen(true)}
+              className="group hover:text-purple-500 transition-colors p-1"
+              aria-label="Account"
+              title={user ? "Logout" : "Login"}
+            >
+              <UserIcon className={`w-5 h-5 group-hover:scale-110 transition-transform ${user ? 'text-purple-500' : ''}`} />
+            </button>
+
             <button 
               onClick= {() => setIsCartOpen(true)}
               className="relative group hover:text-purple-500 transition-colors p-1"
@@ -82,6 +95,15 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection }) => {
                <Search className="w-5 h-5" />
              </button>
              
+             {/* Auth Button Mobile */}
+             <button 
+                onClick={() => user ? logout() : setIsAuthModalOpen(true)}
+                className="text-white hover:text-purple-500 transition-colors"
+                title={user ? "Logout" : "Login"}
+              >
+               <UserIcon className={`w-5 h-5 ${user ? 'text-purple-500' : ''}`} />
+             </button>
+
              <button 
                 onClick={() => setIsCartOpen(true)}
                 className="relative text-white hover:text-purple-500 transition-colors"
@@ -113,6 +135,9 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection }) => {
           ))}
         </div>
       )}
+
+      {/* Auth Modal */}
+      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
     </>
   );
 };
