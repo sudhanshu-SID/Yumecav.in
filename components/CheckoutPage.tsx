@@ -4,11 +4,17 @@ import { CartItem, ShippingDetails } from '../types';
 import { formatPrice, loadRazorpay } from '../utils';
 import { auth } from '../firebase';
 
+interface OrderSuccessData {
+  orderId: string;
+  amount: number;
+  items: { name: string; quantity: number }[];
+}
+
 interface CheckoutPageProps {
   isOpen: boolean;
   onClose: () => void;
   cartItems: CartItem[];
-  onSuccess: () => void;
+  onSuccess: (data: OrderSuccessData) => void;
 }
 
 const API_URL = 'http://localhost:5000';
@@ -95,7 +101,11 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
 
             const verifyData = await verifyRes.json();
             if (verifyData.success) {
-              onSuccess();
+              onSuccess({
+                orderId: response.razorpay_order_id,
+                amount: orderData.amount,
+                items: cartItems.map(item => ({ name: item.name, quantity: item.quantity })),
+              });
             } else {
               setError('Payment verification failed. Contact support.');
             }

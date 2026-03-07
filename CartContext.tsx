@@ -8,6 +8,7 @@ interface CartContextType {
   addToCart: (product: Product) => void;
   removeFromCart: (id: number) => void;
   updateQuantity: (id: number, type: 'inc' | 'dec') => void;
+  clearCart: () => void;
   setIsCartOpen: (isOpen: boolean) => void;
   MIN_ORDER: number;
   FREE_SHIP_THRESHOLD: number;
@@ -49,12 +50,16 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       }
       return [...prev, { ...product, quantity: 1 }];
     });
-    setIsCartOpen(true);
   };
 
   // Remove Item
   const removeFromCart = (id: number) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  // Clear Cart
+  const clearCart = () => {
+    setCartItems([]);
   };
 
   // Update Quantity
@@ -72,7 +77,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <CartContext.Provider value={{ 
-      cartItems, cartTotal, isCartOpen, addToCart, removeFromCart, updateQuantity, setIsCartOpen, MIN_ORDER, FREE_SHIP_THRESHOLD 
+      cartItems, cartTotal, isCartOpen, addToCart, removeFromCart, updateQuantity, clearCart, setIsCartOpen, MIN_ORDER, FREE_SHIP_THRESHOLD 
     }}>
       {children}
     </CartContext.Provider>

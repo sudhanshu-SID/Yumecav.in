@@ -20,6 +20,8 @@ import Footer from './components/Footer';
 import SearchCommandPalette from './components/SearchCommandPalette';
 import CollectionOverlay from './components/CollectionOverlay';
 import CheckoutPage from './components/CheckoutPage';
+import OrderHistory from './components/OrderHistory';
+import OrderSuccess from './components/OrderSuccess';
 import { CartDrawer } from './components/CartDrawer';
 
 
@@ -28,8 +30,10 @@ const App: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCollectionOpen, setIsCollectionOpen] = useState(false);
   const [collectionInitialType, setCollectionInitialType] = useState('All');
-  const { addToCart, cartItems, setIsCartOpen } = useCart();
+  const { addToCart, cartItems, setIsCartOpen, clearCart } = useCart();
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(false);
+  const [orderSuccessData, setOrderSuccessData] = useState<{ orderId: string; amount: number; items: { name: string; quantity: number }[] } | null>(null);
 
 
   // Show all 30 stickers as requested
@@ -57,6 +61,7 @@ const App: React.FC = () => {
       <Navbar 
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenCollection={() => openCollection('All')}
+        onOpenOrders={() => setIsOrderHistoryOpen(true)}
       />
 
       {/* --- Overlays --- */}
@@ -75,8 +80,19 @@ const App: React.FC = () => {
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         cartItems={cartItems}
-        onSuccess={() => setIsCheckoutOpen(false)}
-/>
+        onSuccess={(data) => { clearCart(); setIsCheckoutOpen(false); setOrderSuccessData(data); }}
+      />
+
+      <OrderSuccess
+        isOpen={orderSuccessData !== null}
+        onClose={() => setOrderSuccessData(null)}
+        orderDetails={orderSuccessData}
+      />
+
+      <OrderHistory
+        isOpen={isOrderHistoryOpen}
+        onClose={() => setIsOrderHistoryOpen(false)}
+      />
 
       {/* --- Hero Section --- */}
       <HeroSection />

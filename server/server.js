@@ -5,6 +5,7 @@ const Razorpay = require('razorpay');
 const admin = require('firebase-admin');
 const { createClient } = require('@supabase/supabase-js');
 const PRODUCTS = require('./products');
+const { sendOrderConfirmationEmail } = require('./email');
 
 const app = express();
 
@@ -172,6 +173,29 @@ app.post('/api/verify-payment', verifyFirebaseToken, async (req, res) => {
     if (error) {
       console.error('Supabase update error:', error);
       return res.status(500).json({ error: 'DB_ERROR: Failed to update order status' });
+    }
+
+    // --- Send confirmation email (non-blocking) ---
+    try {
+      const { data: orderData } = await supabase
+        .from('orders')
+        .select('*, order_items(*)')
+        .eq('id', dbOrderId)
+        .single();
+
+      if (orderData && orderData.shipping_email) {
+        sendOrderConfirmationEmail({
+          email: orderData.shipping_email,
+          name: orderData.shipping_name,
+          orderId: razorpay_order_id,
+          items: orderData.order_items,
+          totalAmount: orderData.total_amount,
+          shippingAddress: orderData.shipping_address,
+          pincode: orderData.shipping_pincode,
+        });
+      }
+    } catch (emailErr) {
+      console.error('Email trigger error:', emailErr.message);
     }
 
     res.json({ success: true, message: 'PAYMENT_VERIFIED' });
