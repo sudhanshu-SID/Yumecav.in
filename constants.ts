@@ -99,12 +99,6 @@ export const STICKERS: Product[] = [
     category: 'Minimalist',
     type: 'Sticker'
   },
-  { id: 4, name: "Retro-Future Skin", description: "Brutalist hardware texture.", price: "19.00", vibeScore: 8.9, imageBefore: "https://images.unsplash.com/photo-1593305841991-05c29736ce37?q=80&w=1974&auto=format&fit=crop", imageAfter: "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=2070&auto=format&fit=crop", tags: ["Textured"], category: 'Retro', type: 'Sticker' },
-
-  { id: 5, name: "Mecha Unit 01", description: "PC Tower decal set.", price: "19.00", vibeScore: 9.2, imageBefore: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=2070&auto=format&fit=crop", imageAfter: "https://images.unsplash.com/photo-1612287232817-60286063faf4?q=80&w=2070&auto=format&fit=crop", tags: ["Gloss"], category: 'Anime', type: 'Sticker' },
-
-  { id: 6, name: "Cam-Cover Pack", description: "Privacy-first minimalist icons.", price: "19.00", vibeScore: 8.5, imageBefore: "https://images.unsplash.com/photo-1504384308090-c54be3855833?q=80&w=2070&auto=format&fit=crop", imageAfter: "https://images.unsplash.com/photo-1563206767-5b1d97299337?q=80&w=2070&auto=format&fit=crop", tags: ["Privacy"], category: 'Minimalist', type: 'Sticker' },
-
   { id: 7, name: "Neon Katakana", description: "Fluorescent pink text.", price: "19.00", vibeScore: 9.0, imageBefore: "", imageAfter: "https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=2070&auto=format&fit=crop", tags: ["Neon"], category: 'Cyberpunk', type: 'Sticker' },
 
   { id: 8, name: "Bio-Hazard Seal", description: "Industrial warning tape style.", price: "19.00", vibeScore: 8.7, imageBefore: "", imageAfter: "https://images.unsplash.com/photo-1542332213-9b5a5a3fad35?q=80&w=2070&auto=format&fit=crop", tags: ["Industrial"], category: 'Minimalist', type: 'Sticker' },
@@ -157,7 +151,7 @@ export const STICKERS: Product[] = [
 
 export const POSTERS: Product[] = [
   { 
-    id: 101, 
+    id: 1001, 
     name: "Lewis Hemilton", 
     description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
     price: "59.00", 
@@ -169,7 +163,7 @@ export const POSTERS: Product[] = [
     type: 'Poster-Single'
   },
   { 
-    id: 102, 
+    id: 1002, 
     name: "Wick", 
     description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
     price: "59.00", 
@@ -181,7 +175,7 @@ export const POSTERS: Product[] = [
     type: 'Poster-Single'
   },
   { 
-    id: 103, 
+    id: 1003, 
     name: "Charles", 
     description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
     price: "59.00", 
@@ -193,7 +187,7 @@ export const POSTERS: Product[] = [
     type: 'Poster-Single'
   },
   {
-    id: 104,
+    id: 1004,
     name: "Men are brave",
     description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
     price: "59.00",
@@ -204,308 +198,8 @@ export const POSTERS: Product[] = [
     category: 'Anime',
     type: 'Poster-Split'
   },
-
-  { 
-    id: 101, 
-    name: "Lewis Hemilton", 
-    description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
-    price: "59.00", 
-    vibeScore: 9.4, 
-    imageBefore: "cars-1.jpeg", 
-    imageAfter: "cars-1.jpeg", 
-    tags: ["Matte Finish", "A2 Size"],
-    category: 'Cyberpunk',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 102, 
-    name: "Wick", 
-    description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
-    price: "59.00", 
-    vibeScore: 9.7, 
-    imageBefore: "movies-2.jpeg", 
-    imageAfter: "movies-2.jpeg", 
-    tags: ["Gallery Wrap", "Archival Ink"],
-    category: 'Abstract',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 103, 
-    name: "Charles", 
-    description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
-    price: "59.00", 
-    vibeScore: 9.1, 
-    imageBefore: "movies-1.jpeg", 
-    imageAfter: "movies-1.jpeg", 
-    tags: ["Minimalist", "Monochrome"],
-    category: 'Minimalist',
-    type: 'Poster-Single'
-  },
   {
-    id: 104,
-    name: "Men are brave",
-    description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
-    price: "59.00",
-    vibeScore: 9.9,
-    imageBefore: "movies-3.jpeg",
-    imageAfter: "movies-3.jpeg",
-    tags: ["Split Canvas", "Triptych"],
-    category: 'Anime',
-    type: 'Poster-Split'
-  },
-  { 
-    id: 101, 
-    name: "Lewis Hemilton", 
-    description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
-    price: "59.00", 
-    vibeScore: 9.4, 
-    imageBefore: "cars-1.jpeg", 
-    imageAfter: "cars-1.jpeg", 
-    tags: ["Matte Finish", "A2 Size"],
-    category: 'Cyberpunk',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 102, 
-    name: "Wick", 
-    description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
-    price: "59.00", 
-    vibeScore: 9.7, 
-    imageBefore: "movies-2.jpeg", 
-    imageAfter: "movies-2.jpeg", 
-    tags: ["Gallery Wrap", "Archival Ink"],
-    category: 'Abstract',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 103, 
-    name: "Charles", 
-    description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
-    price: "59.00", 
-    vibeScore: 9.1, 
-    imageBefore: "movies-1.jpeg", 
-    imageAfter: "movies-1.jpeg", 
-    tags: ["Minimalist", "Monochrome"],
-    category: 'Minimalist',
-    type: 'Poster-Single'
-  },
-  {
-    id: 104,
-    name: "Men are brave",
-    description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
-    price: "59.00",
-    vibeScore: 9.9,
-    imageBefore: "movies-3.jpeg",
-    imageAfter: "movies-3.jpeg",
-    tags: ["Split Canvas", "Triptych"],
-    category: 'Anime',
-    type: 'Poster-Split'
-  },
-  { 
-    id: 101, 
-    name: "Lewis Hemilton", 
-    description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
-    price: "59.00", 
-    vibeScore: 9.4, 
-    imageBefore: "cars-1.jpeg", 
-    imageAfter: "cars-1.jpeg", 
-    tags: ["Matte Finish", "A2 Size"],
-    category: 'Cyberpunk',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 102, 
-    name: "Wick", 
-    description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
-    price: "59.00", 
-    vibeScore: 9.7, 
-    imageBefore: "movies-2.jpeg", 
-    imageAfter: "movies-2.jpeg", 
-    tags: ["Gallery Wrap", "Archival Ink"],
-    category: 'Abstract',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 103, 
-    name: "Charles", 
-    description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
-    price: "59.00", 
-    vibeScore: 9.1, 
-    imageBefore: "movies-1.jpeg", 
-    imageAfter: "movies-1.jpeg", 
-    tags: ["Minimalist", "Monochrome"],
-    category: 'Minimalist',
-    type: 'Poster-Single'
-  },
-  {
-    id: 104,
-    name: "Men are brave",
-    description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
-    price: "59.00",
-    vibeScore: 9.9,
-    imageBefore: "movies-3.jpeg",
-    imageAfter: "movies-3.jpeg",
-    tags: ["Split Canvas", "Triptych"],
-    category: 'Anime',
-    type: 'Poster-Split'
-  },
-  { 
-    id: 101, 
-    name: "Lewis Hemilton", 
-    description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
-    price: "59.00", 
-    vibeScore: 9.4, 
-    imageBefore: "cars-1.jpeg", 
-    imageAfter: "cars-1.jpeg", 
-    tags: ["Matte Finish", "A2 Size"],
-    category: 'Cyberpunk',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 102, 
-    name: "Wick", 
-    description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
-    price: "59.00", 
-    vibeScore: 9.7, 
-    imageBefore: "movies-2.jpeg", 
-    imageAfter: "movies-2.jpeg", 
-    tags: ["Gallery Wrap", "Archival Ink"],
-    category: 'Abstract',
-    type: 'Poster-Single'
-  },
-  
-  { 
-    id: 103, 
-    name: "Charles", 
-    description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
-    price: "59.00", 
-    vibeScore: 9.1, 
-    imageBefore: "movies-1.jpeg", 
-    imageAfter: "movies-1.jpeg", 
-    tags: ["Minimalist", "Monochrome"],
-    category: 'Minimalist',
-    type: 'Poster-Single'
-  },
-
-  {
-    id: 104,
-    name: "Men are brave",
-    description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
-    price: "59.00",
-    vibeScore: 9.9,
-    imageBefore: "movies-3.jpeg",
-    imageAfter: "movies-3.jpeg",
-    tags: ["Split Canvas", "Triptych"],
-    category: 'Anime',
-    type: 'Poster-Split'
-  },
-
-  { 
-    id: 101, 
-    name: "Lewis Hemilton", 
-    description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
-    price: "59.00", 
-    vibeScore: 9.4, 
-    imageBefore: "cars-1.jpeg", 
-    imageAfter: "cars-1.jpeg", 
-    tags: ["Matte Finish", "A2 Size"],
-    category: 'Cyberpunk',
-    type: 'Poster-Single'
-  },
-
-  { 
-    id: 102, 
-    name: "Wick", 
-    description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
-    price: "59.00", 
-    vibeScore: 9.7, 
-    imageBefore: "movies-2.jpeg", 
-    imageAfter: "movies-2.jpeg", 
-    tags: ["Gallery Wrap", "Archival Ink"],
-    category: 'Abstract',
-    type: 'Poster-Single'
-  },
-
-  { 
-    id: 103, 
-    name: "Charles", 
-    description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
-    price: "59.00", 
-    vibeScore: 9.1, 
-    imageBefore: "movies-1.jpeg", 
-    imageAfter: "movies-1.jpeg", 
-    tags: ["Minimalist", "Monochrome"],
-    category: 'Minimalist',
-    type: 'Poster-Single'
-  },
-
-  {
-    id: 104,
-    name: "Men are brave",
-    description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
-    price: "59.00",
-    vibeScore: 9.9,
-    imageBefore: "movies-3.jpeg",
-    imageAfter: "movies-3.jpeg",
-    tags: ["Split Canvas", "Triptych"],
-    category: 'Anime',
-    type: 'Poster-Split'
-  },
-
-  { 
-    id: 101, 
-    name: "Lewis Hemilton", 
-    description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
-    price: "59.00", 
-    vibeScore: 9.4, 
-    imageBefore: "cars-1.jpeg", 
-    imageAfter: "cars-1.jpeg", 
-    tags: ["Matte Finish", "A2 Size"],
-    category: 'Cyberpunk',
-    type: 'Poster-Single'
-  },
-
-  { 
-    id: 102, 
-    name: "Wick", 
-    description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
-    price: "59.00", 
-    vibeScore: 9.7, 
-    imageBefore: "movies-2.jpeg", 
-    imageAfter: "movies-2.jpeg", 
-    tags: ["Gallery Wrap", "Archival Ink"],
-    category: 'Abstract',
-    type: 'Poster-Single'
-  },
-
-  { 
-    id: 103, 
-    name: "Charles", 
-    description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
-    price: "59.00", 
-    vibeScore: 9.1, 
-    imageBefore: "movies-1.jpeg", 
-    imageAfter: "movies-1.jpeg", 
-    tags: ["Minimalist", "Monochrome"],
-    category: 'Minimalist',
-    type: 'Poster-Single'
-  },
-
-  {
-    id: 104,
-    name: "Men are brave",
-    description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
-    price: "59.00",
-    vibeScore: 9.9,
-    imageBefore: "movies-3.jpeg",
-    imageAfter: "movies-3.jpeg",
-    tags: ["Split Canvas", "Triptych"],
-    category: 'Anime',
-    type: 'Poster-Split'
-  },
-
-  {
-    id: 105,
+    id: 1005,
     name: "John wick",
     description: "2-Panel set contrasting organic floral patterns with digital wireframes.",
     price: "59.00",

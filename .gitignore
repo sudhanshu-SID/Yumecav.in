@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Implementation plan
+implementation_plan_yumecav_backed

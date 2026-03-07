@@ -17,11 +17,8 @@ export const formatPrice = (price: string | number) => {
   }).format(Number(price));
 };
 
-// Placeholder for Supabase/Resend trigger
-export const triggerOrderProcess = async (orderData: any) => {
-  console.log("Triggering Supabase storage & Resend email...", orderData);
-  // Implementation would use supabase.from('orders').insert(...)
-};
+// Order processing is now handled by the backend server (server/server.js)
+// See /api/create-order and /api/verify-payment endpoints
 
 // Fix: Implement missing handleOrder utility used for manual inquiries/direct ordering
 /**

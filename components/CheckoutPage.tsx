@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { X, ShieldCheck, MapPin, User, Phone, Package, ArrowLeft, Mail, CreditCard, Lock } from 'lucide-react';
+import { ShieldCheck, Package, ArrowLeft } from 'lucide-react';
 import { CartItem, ShippingDetails } from '../types';
-import { formatPrice, loadRazorpay, triggerOrderProcess } from '../utils';
+import { formatPrice, loadRazorpay } from '../utils';
+import { auth } from '../firebase';
 
 interface CheckoutPageProps {
   isOpen: boolean;
@@ -10,36 +11,122 @@ interface CheckoutPageProps {
   onSuccess: () => void;
 }
 
+const API_URL = 'http://localhost:5000';
+
 const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems, onSuccess }) => {
   const [details, setDetails] = useState<ShippingDetails>({ 
     name: '', email: '', address: '', pincode: '', phone: '' 
   });
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const total = cartItems.reduce((sum, item) => sum + parseFloat(item.price) * item.quantity, 0);
 
   const handlePayment = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
     setLoading(true);
-    const res = await loadRazorpay();
-    if (!res) { alert("SDK_ERROR: GATEWAY_FAIL"); setLoading(false); return; }
 
-    const options = {
-      key: "rzp_test_placeholder",
-      amount: total * 100, 
-      currency: "INR",
-      name: "YUMECAV",
-      handler: async function (response: any) {
-        await triggerOrderProcess({ payment_id: response.razorpay_payment_id, items: cartItems, shipping: details });
-        onSuccess();
-      },
-      prefill: { name: details.name, email: details.email, contact: details.phone },
-      theme: { color: "#a855f7" }
-    };
+    // Step 1: Check if user is logged in
+    const user = auth.currentUser;
+    if (!user) {
+      setError('Please login before placing an order.');
+      setLoading(false);
+      return;
+    }
 
-    const rzp = new (window as any).Razorpay(options);
-    rzp.open();
-    setLoading(false);
+    // Step 2: Load Razorpay SDK
+    const sdkLoaded = await loadRazorpay();
+    if (!sdkLoaded) {
+      setError('Payment gateway failed to load. Please refresh and try again.');
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // Step 3: Get Firebase auth token
+      const idToken = await user.getIdToken();
+
+      // Step 4: Call backend to create a secure order
+      const response = await fetch(`${API_URL}/api/create-order`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({
+          cartItems: cartItems.map(item => ({ id: item.id, quantity: item.quantity })),
+          shippingDetails: details,
+        }),
+      });
+
+      const orderData = await response.json();
+
+      if (!response.ok) {
+        setError(orderData.error || 'Failed to create order. Please try again.');
+        setLoading(false);
+        return;
+      }
+
+      // Step 5: Open Razorpay checkout with the secure order from backend
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: "YUMECAV",
+        description: "Order Payment",
+        order_id: orderData.orderId, // Razorpay order ID from backend
+        handler: async function (response: any) {
+          // Step 6: Verify payment on backend
+          try {
+            const verifyRes = await fetch(`${API_URL}/api/verify-payment`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${idToken}`,
+              },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                dbOrderId: orderData.dbOrderId,
+              }),
+            });
+
+            const verifyData = await verifyRes.json();
+            if (verifyData.success) {
+              onSuccess();
+            } else {
+              setError('Payment verification failed. Contact support.');
+            }
+          } catch {
+            setError('Payment verification failed. Contact support.');
+          }
+        },
+        prefill: {
+          name: details.name,
+          email: details.email,
+          contact: details.phone,
+        },
+        theme: { color: "#a855f7" },
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+          },
+        },
+      };
+
+      const rzp = new (window as any).Razorpay(options);
+      rzp.on('payment.failed', () => {
+        setError('Payment failed. Please try again.');
+        setLoading(false);
+      });
+      rzp.open();
+
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+      setLoading(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -61,6 +148,12 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
                <h2 className="text-3xl font-black uppercase tracking-tighter">Shipping Logistics</h2>
             </div>
             
+            {error && (
+              <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 text-red-400 text-xs font-bold uppercase tracking-wide">
+                {error}
+              </div>
+            )}
+
             <div className="space-y-4">
               <input required placeholder="FULL NAME" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.name} onChange={e => setDetails({...details, name: e.target.value})} />
               <input required type="email" placeholder="EMAIL" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.email} onChange={e => setDetails({...details, email: e.target.value})} />
@@ -71,7 +164,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
               <textarea required placeholder="COMPLETE ADDRESS" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none min-h-[120px]" value={details.address} onChange={e => setDetails({...details, address: e.target.value})} />
             </div>
 
-            <button type="submit" disabled={loading} className="w-full bg-white text-black py-6 rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-purple-600 hover:text-white transition-all">
+            <button type="submit" disabled={loading} className="w-full bg-white text-black py-6 rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-purple-600 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed">
               {loading ? 'PROCESSING...' : `Proceed to Payment (${formatPrice(total)})`}
             </button>
           </form>
