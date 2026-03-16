@@ -21,7 +21,7 @@ const API_URL = 'http://localhost:5000';
 
 const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems, onSuccess }) => {
   const [details, setDetails] = useState<ShippingDetails>({ 
-    name: '', email: '', address: '', pincode: '', phone: '' 
+    name: '', email: '', address: '', city: '', state: '', pincode: '', phone: '' 
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -102,7 +102,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
             const verifyData = await verifyRes.json();
             if (verifyData.success) {
               onSuccess({
-                orderId: response.razorpay_order_id,
+                orderId: verifyData.formattedOrderId || response.razorpay_order_id,
                 amount: orderData.amount,
                 items: cartItems.map(item => ({ name: item.name, quantity: item.quantity })),
               });
@@ -172,6 +172,10 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
                 <input required placeholder="PINCODE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.pincode} onChange={e => setDetails({...details, pincode: e.target.value})} />
               </div>
               <textarea required placeholder="COMPLETE ADDRESS" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none min-h-[120px]" value={details.address} onChange={e => setDetails({...details, address: e.target.value})} />
+              <div className="grid grid-cols-2 gap-4">
+                <input required placeholder="CITY" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.city} onChange={e => setDetails({...details, city: e.target.value})} />
+                <input required placeholder="STATE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.state} onChange={e => setDetails({...details, state: e.target.value})} />
+              </div>
             </div>
 
             <button type="submit" disabled={loading} className="w-full bg-white text-black py-6 rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-purple-600 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed">

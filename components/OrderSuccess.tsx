@@ -111,8 +111,11 @@ const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderDetai
           </div>
         </div>
 
-        <p className="text-xs text-neutral-500 mb-6">
+        <p className="text-xs text-neutral-500 mb-2">
           A confirmation email has been sent to your inbox.
+        </p>
+        <p className="text-xs text-purple-400/70 mb-6 flex items-center justify-center gap-1.5">
+          <span>🚚</span> Your order is being processed for shipment. Track it from <span className="font-bold underline underline-offset-2">My Orders</span>.
         </p>
 
         {/* CTA */}

@@ -2,6 +2,13 @@
 // This prevents frontend price manipulation.
 // Keep these IDs in sync with your frontend constants.ts
 
+// --- Default Package Dimensions (update with exact values later) ---
+// weight in kg, length/breadth/height in cm
+const PACKAGE_DEFAULTS = {
+  Sticker: { weight: 0.05, length: 25, breadth: 20, height: 3 },
+  Poster:  { weight: 0.20, length: 45, breadth: 10, height: 10 },
+};
+
 const PRODUCTS = {
   // Stickers (IDs 1-30) — All ₹19.00
   1:  { name: "Cyber-Deck Overlay", price: 19.00, type: "Sticker" },
@@ -43,4 +50,37 @@ const PRODUCTS = {
   1005: { name: "John wick", price: 59.00, type: "Poster" },
 };
 
+/**
+ * Get package dimensions based on the heaviest product type in the order.
+ * Posters take priority over stickers since they need bigger packaging.
+ */
+function getPackageDimensions(cartItems) {
+  const hasPosters = cartItems.some(item => {
+    const product = PRODUCTS[item.product_id || item.id];
+    return product && product.type === 'Poster';
+  });
+
+  const base = hasPosters ? PACKAGE_DEFAULTS.Poster : PACKAGE_DEFAULTS.Sticker;
+
+  // Add weight for all items
+  let totalWeight = 0;
+  for (const item of cartItems) {
+    const product = PRODUCTS[item.product_id || item.id];
+    if (product) {
+      const type = product.type || 'Sticker';
+      totalWeight += (PACKAGE_DEFAULTS[type]?.weight || 0.05) * (item.quantity || 1);
+    }
+  }
+
+  return {
+    weight: Math.max(0.05, parseFloat(totalWeight.toFixed(2))),
+    length: base.length,
+    breadth: base.breadth,
+    height: base.height,
+  };
+}
+
 module.exports = PRODUCTS;
+module.exports.PRODUCTS = PRODUCTS;
+module.exports.PACKAGE_DEFAULTS = PACKAGE_DEFAULTS;
+module.exports.getPackageDimensions = getPackageDimensions;

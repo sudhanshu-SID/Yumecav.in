@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Package, Clock, CheckCircle, AlertCircle, ShoppingBag, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowLeft, Package, Clock, CheckCircle, AlertCircle, ShoppingBag, ChevronDown, ChevronUp, Truck, MapPin, Navigation, ExternalLink, Loader2 } from 'lucide-react';
 import { useAuth } from '../AuthContext';
 import { auth } from '../firebase';
 import { formatPrice } from '../utils';
@@ -14,6 +14,7 @@ interface OrderItem {
 
 interface Order {
   id: number;
+  order_number: number;
   total_amount: number;
   status: string;
   shipping_name: string;
@@ -26,6 +27,19 @@ interface Order {
   created_at: string;
   paid_at: string;
   order_items: OrderItem[];
+  // Shiprocket shipping fields
+  shiprocket_order_id: string | null;
+  shipment_id: string | null;
+  awb_number: string | null;
+  courier_name: string | null;
+  shipping_status: string | null;
+}
+
+interface TrackingData {
+  status: string;
+  awbNumber: string | null;
+  courierName: string | null;
+  tracking: any;
 }
 
 interface OrderHistoryProps {
@@ -41,12 +55,24 @@ const statusConfig: Record<string, { icon: React.ReactNode; color: string; label
   FAILED: { icon: <AlertCircle className="w-4 h-4" />, color: 'text-red-400 bg-red-400/10 border-red-400/30', label: 'Failed' },
 };
 
+const shippingStatusConfig: Record<string, { icon: React.ReactNode; color: string; label: string; step: number }> = {
+  PROCESSING: { icon: <Package className="w-4 h-4" />, color: 'text-blue-400 bg-blue-400/10 border-blue-400/30', label: 'Processing', step: 1 },
+  SHIPPED: { icon: <Truck className="w-4 h-4" />, color: 'text-cyan-400 bg-cyan-400/10 border-cyan-400/30', label: 'Shipped', step: 2 },
+  IN_TRANSIT: { icon: <Navigation className="w-4 h-4" />, color: 'text-orange-400 bg-orange-400/10 border-orange-400/30', label: 'In Transit', step: 3 },
+  DELIVERED: { icon: <CheckCircle className="w-4 h-4" />, color: 'text-green-400 bg-green-400/10 border-green-400/30', label: 'Delivered', step: 4 },
+  CANCELLED: { icon: <AlertCircle className="w-4 h-4" />, color: 'text-red-400 bg-red-400/10 border-red-400/30', label: 'Cancelled', step: 0 },
+};
+
+const TRACKING_STEPS = ['Processing', 'Shipped', 'In Transit', 'Delivered'];
+
 const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
   const { user } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [expandedOrder, setExpandedOrder] = useState<number | null>(null);
+  const [trackingLoading, setTrackingLoading] = useState<number | null>(null);
+  const [trackingData, setTrackingData] = useState<Record<number, TrackingData>>({});
 
   useEffect(() => {
     if (isOpen && user) {
@@ -79,11 +105,38 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
     }
   };
 
+  const trackOrder = async (orderNumber: number) => {
+    setTrackingLoading(orderNumber);
+    try {
+      const currentUser = auth.currentUser;
+      if (!currentUser) return;
+
+      const idToken = await currentUser.getIdToken();
+      const response = await fetch(`${API_URL}/api/track/${orderNumber}`, {
+        headers: { 'Authorization': `Bearer ${idToken}` },
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        setTrackingData(prev => ({ ...prev, [orderNumber]: data }));
+      }
+    } catch {
+      // Silently fail — tracking is optional
+    } finally {
+      setTrackingLoading(null);
+    }
+  };
+
   const formatDate = (dateStr: string) => {
     if (!dateStr) return '—';
     return new Date(dateStr).toLocaleDateString('en-IN', {
       day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
     });
+  };
+
+  const getShippingStep = (status: string | null) => {
+    if (!status) return 0;
+    return shippingStatusConfig[status]?.step || 0;
   };
 
   if (!isOpen) return null;
@@ -146,6 +199,8 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
             {orders.map((order) => {
               const status = statusConfig[order.status] || statusConfig.PENDING;
               const isExpanded = expandedOrder === order.id;
+              const shippingStatus = order.shipping_status ? shippingStatusConfig[order.shipping_status] : null;
+              const orderTracking = trackingData[order.order_number];
 
               return (
                 <div key={order.id} className="bg-neutral-900/50 rounded-2xl border border-white/5 overflow-hidden hover:border-white/10 transition-colors">
@@ -154,17 +209,24 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                     onClick={() => setExpandedOrder(isExpanded ? null : order.id)}
                     className="w-full p-6 flex items-center justify-between text-left"
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 flex-wrap">
                       <div className={`px-3 py-1.5 rounded-lg border flex items-center gap-2 text-[10px] font-black uppercase tracking-widest ${status.color}`}>
                         {status.icon}
                         {status.label}
                       </div>
+                      {/* Shipping Status Badge */}
+                      {shippingStatus && (
+                        <div className={`px-3 py-1.5 rounded-lg border flex items-center gap-2 text-[10px] font-black uppercase tracking-widest ${shippingStatus.color}`}>
+                          {shippingStatus.icon}
+                          {shippingStatus.label}
+                        </div>
+                      )}
                       <div>
                         <p className="text-[10px] text-neutral-500 font-bold uppercase tracking-widest">
                           {formatDate(order.created_at)}
                         </p>
                         <p className="text-xs font-black mt-0.5">
-                          {order.order_items?.length || 0} item{(order.order_items?.length || 0) !== 1 ? 's' : ''}
+                          YMC-{String(order.order_number || 0).padStart(5, '0')} · {order.order_items?.length || 0} item{(order.order_items?.length || 0) !== 1 ? 's' : ''}
                         </p>
                       </div>
                     </div>
@@ -199,14 +261,136 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                           <p className="text-[10px] text-neutral-400">{order.shipping_phone}</p>
                         </div>
                         <div>
-                          <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest mb-2">Payment</p>
-                          <p className="text-[10px] text-neutral-400">Order: {order.razorpay_order_id || '—'}</p>
-                          <p className="text-[10px] text-neutral-400">Payment: {order.razorpay_payment_id || '—'}</p>
+                          <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest mb-2">Order ID</p>
+                          <p className="text-xs font-bold text-purple-400">YMC-{String(order.order_number || 0).padStart(5, '0')}</p>
                           {order.paid_at && (
                             <p className="text-[10px] text-green-400 mt-1">Paid: {formatDate(order.paid_at)}</p>
                           )}
                         </div>
                       </div>
+
+                      {/* === SHIPPING TRACKING SECTION === */}
+                      {(order.status === 'PAID' || order.shipping_status) && (
+                        <div className="pt-4 border-t border-white/5">
+                          <div className="flex items-center justify-between mb-4">
+                            <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest flex items-center gap-2">
+                              <Truck className="w-3.5 h-3.5" /> Shipment Tracking
+                            </p>
+                            {order.order_number && (
+                              <button
+                                onClick={(e) => { e.stopPropagation(); trackOrder(order.order_number); }}
+                                disabled={trackingLoading === order.order_number}
+                                className="text-[9px] font-black uppercase tracking-widest text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                              >
+                                {trackingLoading === order.order_number ? (
+                                  <><Loader2 className="w-3 h-3 animate-spin" /> Tracking...</>
+                                ) : (
+                                  <><ExternalLink className="w-3 h-3" /> Track Order</>
+                                )}
+                              </button>
+                            )}
+                          </div>
+
+                          {/* Shipping Info Cards */}
+                          {(order.courier_name || order.awb_number) && (
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+                              {order.courier_name && (
+                                <div className="bg-neutral-800/50 rounded-xl p-3 border border-white/5">
+                                  <p className="text-[8px] text-neutral-500 font-black uppercase tracking-widest mb-1">Courier</p>
+                                  <p className="text-[11px] font-bold text-white">{order.courier_name}</p>
+                                </div>
+                              )}
+                              {order.awb_number && (
+                                <div className="bg-neutral-800/50 rounded-xl p-3 border border-white/5">
+                                  <p className="text-[8px] text-neutral-500 font-black uppercase tracking-widest mb-1">AWB Number</p>
+                                  <p className="text-[11px] font-mono font-bold text-white">{order.awb_number}</p>
+                                </div>
+                              )}
+                              {order.shipping_status && (
+                                <div className="bg-neutral-800/50 rounded-xl p-3 border border-white/5">
+                                  <p className="text-[8px] text-neutral-500 font-black uppercase tracking-widest mb-1">Status</p>
+                                  <p className={`text-[11px] font-bold ${shippingStatus?.color.split(' ')[0] || 'text-white'}`}>
+                                    {shippingStatus?.label || order.shipping_status}
+                                  </p>
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Shipping Progress Bar */}
+                          {order.shipping_status && order.shipping_status !== 'CANCELLED' && (
+                            <div className="mb-4">
+                              <div className="relative flex items-start justify-between">
+                                {/* Background line — sits BEHIND the circles */}
+                                <div className="absolute top-3 left-[12.5%] right-[12.5%] h-0.5 bg-neutral-700 rounded-full z-0" />
+                                {/* Active progress line */}
+                                <div 
+                                  className="absolute top-3 left-[12.5%] h-0.5 bg-purple-500 rounded-full z-0 transition-all duration-700"
+                                  style={{ width: `${Math.max(0, ((getShippingStep(order.shipping_status) - 1) / (TRACKING_STEPS.length - 1)) * 75)}%` }}
+                                />
+                                {/* Step circles — on top of the line */}
+                                {TRACKING_STEPS.map((step, idx) => {
+                                  const currentStep = getShippingStep(order.shipping_status);
+                                  const isActive = idx + 1 <= currentStep;
+                                  const isCurrent = idx + 1 === currentStep;
+                                  return (
+                                    <div key={step} className="flex flex-col items-center flex-1 relative z-10">
+                                      <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[8px] font-black border-2 transition-all duration-500 ${
+                                        isActive 
+                                          ? 'bg-purple-500 border-purple-500 text-white' 
+                                          : 'bg-neutral-800 border-neutral-600 text-neutral-500'
+                                      } ${isCurrent ? 'ring-2 ring-purple-500/30 ring-offset-2 ring-offset-neutral-900' : ''}`}>
+                                        {isActive ? '✓' : idx + 1}
+                                      </div>
+                                      <p className={`text-[8px] font-black uppercase tracking-wider mt-1.5 ${
+                                        isActive ? 'text-purple-400' : 'text-neutral-600'
+                                      }`}>{step}</p>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* No Shipping Yet Message */}
+                          {!order.shipping_status && order.status === 'PAID' && (
+                            <div className="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4 flex items-center gap-3">
+                              <MapPin className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                              <p className="text-[10px] text-blue-300 font-bold">
+                                Your order has been confirmed and is being prepared for shipment. Tracking info will appear here once dispatched.
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Live Tracking Data from Shiprocket */}
+                          {orderTracking && (
+                            <div className="bg-neutral-800/30 rounded-xl p-4 border border-white/5 mt-3">
+                              <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest mb-3">Live Tracking Updates</p>
+                              {orderTracking.tracking?.tracking_data?.shipment_track_activities ? (
+                                <div className="space-y-2 max-h-48 overflow-y-auto no-scrollbar">
+                                  {orderTracking.tracking.tracking_data.shipment_track_activities.slice(0, 10).map((activity: any, idx: number) => (
+                                    <div key={idx} className="flex items-start gap-3 text-[10px]">
+                                      <div className="w-1.5 h-1.5 rounded-full bg-purple-500 mt-1 flex-shrink-0" />
+                                      <div>
+                                        <p className="font-bold text-neutral-300">{activity['sr-status'] || activity.activity}</p>
+                                        <p className="text-neutral-500">{activity.location} · {activity.date}</p>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="text-[10px] text-neutral-500">
+                                  {orderTracking.courierName 
+                                    ? `Courier: ${orderTracking.courierName}. Tracking details will be available once the shipment is picked up.`
+                                    : order.shiprocket_order_id
+                                      ? 'Shipment is being processed. Detailed tracking will be available once a courier is assigned.'
+                                      : 'Order is being prepared. Shiprocket tracking will appear here once the shipment is created.'}
+                                </p>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

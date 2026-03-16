@@ -5,7 +5,14 @@ const Razorpay = require('razorpay');
 const admin = require('firebase-admin');
 const { createClient } = require('@supabase/supabase-js');
 const PRODUCTS = require('./products');
+const { getPackageDimensions } = require('./products');
 const { sendOrderConfirmationEmail } = require('./email');
+const { createShiprocketOrder, trackShipment } = require('./shiprocket');
+
+// --- Helper: Format Order ID ---
+function formatOrderId(id) {
+  return `YMC-${String(id).padStart(5, '0')}`;
+}
 
 const app = express();
 
@@ -88,6 +95,16 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
       receipt: `order_${Date.now()}`,
     });
 
+    // --- Generate next order number ---
+    const { data: maxOrder } = await supabase
+      .from('orders')
+      .select('order_number')
+      .not('order_number', 'is', null)
+      .order('order_number', { ascending: false })
+      .limit(1)
+      .single();
+    const nextOrderNumber = (maxOrder?.order_number || 0) + 1;
+
     // --- Save as PENDING order in Supabase ---
     const { data: order, error: orderError } = await supabase
       .from('orders')
@@ -95,10 +112,13 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
         user_id: req.user.uid,
         total_amount: total,
         status: 'PENDING',
+        order_number: nextOrderNumber,
         shipping_name: shippingDetails.name,
         shipping_email: shippingDetails.email,
         shipping_phone: shippingDetails.phone,
         shipping_address: shippingDetails.address,
+        shipping_city: shippingDetails.city,
+        shipping_state: shippingDetails.state,
         shipping_pincode: shippingDetails.pincode,
         razorpay_order_id: razorpayOrder.id,
       })
@@ -184,10 +204,11 @@ app.post('/api/verify-payment', verifyFirebaseToken, async (req, res) => {
         .single();
 
       if (orderData && orderData.shipping_email) {
+        const formattedOrderId = formatOrderId(orderData.order_number || 0);
         sendOrderConfirmationEmail({
           email: orderData.shipping_email,
           name: orderData.shipping_name,
-          orderId: razorpay_order_id,
+          orderId: formattedOrderId,
           items: orderData.order_items,
           totalAmount: orderData.total_amount,
           shippingAddress: orderData.shipping_address,
@@ -198,7 +219,72 @@ app.post('/api/verify-payment', verifyFirebaseToken, async (req, res) => {
       console.error('Email trigger error:', emailErr.message);
     }
 
-    res.json({ success: true, message: 'PAYMENT_VERIFIED' });
+    // --- Create Shiprocket shipment (non-blocking) ---
+    try {
+      const { data: orderForShipping } = await supabase
+        .from('orders')
+        .select('*, order_items(*)')
+        .eq('id', dbOrderId)
+        .single();
+
+      if (orderForShipping) {
+        const formattedId = formatOrderId(orderForShipping.order_number || 0);
+        const packageDims = getPackageDimensions(orderForShipping.order_items || []);
+
+        console.log(`🚚 Creating Shiprocket order for ${formattedId}...`);
+        console.log(`   City: ${orderForShipping.shipping_city}, State: ${orderForShipping.shipping_state}, PIN: ${orderForShipping.shipping_pincode}`);
+
+        const shiprocketResult = await createShiprocketOrder({
+          orderId: formattedId,
+          orderDate: orderForShipping.created_at || new Date().toISOString(),
+          customerName: orderForShipping.shipping_name,
+          customerEmail: orderForShipping.shipping_email,
+          customerPhone: orderForShipping.shipping_phone,
+          shippingAddress: orderForShipping.shipping_address,
+          shippingCity: orderForShipping.shipping_city,
+          shippingState: orderForShipping.shipping_state,
+          shippingPincode: orderForShipping.shipping_pincode,
+          items: orderForShipping.order_items,
+          totalAmount: orderForShipping.total_amount,
+          packageDimensions: packageDims,
+        });
+
+        // Only save to DB if we got valid data back
+        if (shiprocketResult && shiprocketResult.shiprocketOrderId) {
+          const { error: updateErr } = await supabase
+            .from('orders')
+            .update({
+              shiprocket_order_id: String(shiprocketResult.shiprocketOrderId),
+              shipment_id: shiprocketResult.shipmentId ? String(shiprocketResult.shipmentId) : null,
+              awb_number: shiprocketResult.awbNumber || null,
+              courier_name: shiprocketResult.courierName || null,
+              shipping_status: 'PROCESSING',
+            })
+            .eq('id', dbOrderId);
+
+          if (updateErr) {
+            console.error('❌ Failed to save Shiprocket data to DB:', updateErr);
+          } else {
+            console.log(`✅ Shiprocket data saved to DB for order ${formattedId}`);
+          }
+        } else {
+          console.error('❌ Shiprocket returned no valid order ID, skipping DB update');
+        }
+      }
+    } catch (shipErr) {
+      console.error('❌ Shiprocket order error:', shipErr.message);
+      console.error('   Stack:', shipErr.stack);
+      // Don't block payment success — shipping can be created manually later
+    }
+
+    // Get order_number for formatted ID
+    const { data: paidOrder } = await supabase
+      .from('orders')
+      .select('order_number')
+      .eq('id', dbOrderId)
+      .single();
+
+    res.json({ success: true, message: 'PAYMENT_VERIFIED', formattedOrderId: formatOrderId(paidOrder?.order_number || 0) });
 
   } catch (error) {
     console.error('Verify payment error:', error);
@@ -231,6 +317,95 @@ app.get('/api/orders', verifyFirebaseToken, async (req, res) => {
   } catch (error) {
     console.error('Fetch orders error:', error);
     res.status(500).json({ error: 'SERVER_ERROR: Could not fetch orders' });
+  }
+});
+
+// ========================================
+// ROUTE: GET /api/track/:orderNumber
+// Tracks a shipment by order number
+// ========================================
+app.get('/api/track/:orderNumber', verifyFirebaseToken, async (req, res) => {
+  try {
+    const orderNumber = parseInt(req.params.orderNumber);
+
+    const { data: order } = await supabase
+      .from('orders')
+      .select('shiprocket_order_id, awb_number, courier_name, shipping_status')
+      .eq('order_number', orderNumber)
+      .eq('user_id', req.user.uid)
+      .single();
+
+    if (!order) {
+      return res.status(404).json({ error: 'ORDER_NOT_FOUND' });
+    }
+
+    if (!order.shiprocket_order_id) {
+      return res.json({ status: order.shipping_status || 'PROCESSING', tracking: null });
+    }
+
+    // Fetch live tracking from Shiprocket
+    const trackingData = await trackShipment(order.shiprocket_order_id);
+
+    res.json({
+      status: order.shipping_status,
+      awbNumber: order.awb_number,
+      courierName: order.courier_name,
+      tracking: trackingData,
+    });
+
+  } catch (error) {
+    console.error('Track order error:', error);
+    res.status(500).json({ error: 'SERVER_ERROR: Could not track order' });
+  }
+});
+
+// ========================================
+// ROUTE: POST /api/shiprocket-webhook
+// Receives automatic status updates from Shiprocket
+// ========================================
+app.post('/api/shiprocket-webhook', async (req, res) => {
+  try {
+    const payload = req.body;
+    console.log('🔔 Shiprocket Webhook Received:', JSON.stringify(payload, null, 2));
+
+    // Shiprocket sends awb, current_status, order_id (which is shiprocket_order_id in our DB)
+    const shiprocketOrderId = payload.order_id;
+    const currentStatus = payload.current_status;
+    const awbNumber = payload.awb;
+
+    if (!shiprocketOrderId || !currentStatus) {
+       return res.status(400).json({ error: 'Missing required webhook fields' });
+    }
+
+    // Map Shiprocket Status to our UI Status
+    let mappedStatus = 'PROCESSING';
+    const s = currentStatus.toUpperCase();
+    if (s.includes('DELIVERED')) mappedStatus = 'DELIVERED';
+    else if (s.includes('CANCEL')) mappedStatus = 'CANCELLED';
+    else if (s.includes('IN TRANSIT') || s.includes('OUT FOR DELIVERY')) mappedStatus = 'IN_TRANSIT';
+    else if (s.includes('SHIPPED') || s.includes('PICKED UP')) mappedStatus = 'SHIPPED';
+
+    const updateData = { shipping_status: mappedStatus };
+    if (awbNumber) {
+        updateData.awb_number = awbNumber;
+    }
+
+    const { error } = await supabase
+      .from('orders')
+      .update(updateData)
+      .eq('shiprocket_order_id', String(shiprocketOrderId));
+
+    if (error) {
+       console.error('❌ Webhook DB Update Error:', error);
+       return res.status(500).json({ error: 'DB_ERROR' });
+    }
+
+    console.log(`✅ Order ${shiprocketOrderId} mapped status updated to ${mappedStatus} (Original: ${currentStatus})`);
+    res.status(200).json({ success: true });
+
+  } catch (error) {
+    console.error('Webhook Error:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
   }
 });
 

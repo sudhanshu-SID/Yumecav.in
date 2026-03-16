@@ -20,6 +20,8 @@ export interface ShippingDetails {
   name: string;
   email: string;
   address: string;
+  city: string;
+  state: string;
   pincode: string;
   phone: string;
 }
