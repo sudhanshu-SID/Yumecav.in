@@ -47,7 +47,7 @@ interface OrderHistoryProps {
   onClose: () => void;
 }
 
-const API_URL = 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const statusConfig: Record<string, { icon: React.ReactNode; color: string; label: string }> = {
   PAID: { icon: <CheckCircle className="w-4 h-4" />, color: 'text-green-400 bg-green-400/10 border-green-400/30', label: 'Paid' },

@@ -17,7 +17,9 @@ function formatOrderId(id) {
 const app = express();
 
 // --- Middleware ---
-app.use(cors({ origin: 'http://localhost:3000' })); // Allow frontend
+// Allow frontend (either from env var or fallback to localhost for dev)
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+app.use(cors({ origin: FRONTEND_URL })); 
 app.use(express.json());
 
 // --- Initialize Firebase Admin SDK ---

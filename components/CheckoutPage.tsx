@@ -17,7 +17,7 @@ interface CheckoutPageProps {
   onSuccess: (data: OrderSuccessData) => void;
 }
 
-const API_URL = 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems, onSuccess }) => {
   const [details, setDetails] = useState<ShippingDetails>({ 
