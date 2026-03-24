@@ -17,9 +17,7 @@ function formatOrderId(id) {
 const app = express();
 
 // --- Middleware ---
-// Allow frontend (either from env var or fallback to localhost for dev)
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
-app.use(cors({ origin: FRONTEND_URL })); 
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000' }));
 app.use(express.json());
 
 // --- Initialize Firebase Admin SDK ---
@@ -90,6 +88,8 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
       });
     }
 
+
+    // --- Apply shipping fee ---
     const shippingCost = total < 349 ? 49 : 0;
     const finalTotal = total + shippingCost;
 

@@ -365,14 +365,19 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                           {/* Live Tracking Data from Shiprocket */}
                           {orderTracking && (
                             <div className="bg-neutral-800/30 rounded-xl p-4 border border-white/5 mt-3">
-                              <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest mb-3">Live Tracking Updates</p>
-                              {orderTracking.tracking?.tracking_data?.shipment_track_activities ? (
+                              <div className="flex items-center justify-between mb-3">
+                                <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest">Live Tracking Updates</p>
+                                {orderTracking.tracking?.etd && (
+                                  <p className="text-[9px] text-purple-400 font-bold">ETA: {orderTracking.tracking.etd}</p>
+                                )}
+                              </div>
+                              {orderTracking.tracking?.activities && orderTracking.tracking.activities.length > 0 ? (
                                 <div className="space-y-2 max-h-48 overflow-y-auto no-scrollbar">
-                                  {orderTracking.tracking.tracking_data.shipment_track_activities.slice(0, 10).map((activity: any, idx: number) => (
+                                  {orderTracking.tracking.activities.slice(0, 10).map((activity: any, idx: number) => (
                                     <div key={idx} className="flex items-start gap-3 text-[10px]">
-                                      <div className="w-1.5 h-1.5 rounded-full bg-purple-500 mt-1 flex-shrink-0" />
+                                      <div className={`w-1.5 h-1.5 rounded-full mt-1 flex-shrink-0 ${idx === 0 ? 'bg-green-400' : 'bg-purple-500'}`} />
                                       <div>
-                                        <p className="font-bold text-neutral-300">{activity['sr-status'] || activity.activity}</p>
+                                        <p className="font-bold text-neutral-300">{activity.status}</p>
                                         <p className="text-neutral-500">{activity.location} · {activity.date}</p>
                                       </div>
                                     </div>
