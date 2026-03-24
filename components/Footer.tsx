@@ -1,32 +1,61 @@
 import React from 'react';
 import { handleManualInquiry } from '../utils';
+import { Instagram, Twitter } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
-    <footer id="business" className="bg-white text-neutral-900 py-24">
+    <footer id="footer" className="bg-neutral-950 text-white py-24 border-t border-white/5 relative z-10">
       <div className="container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center justify-between">
-          <div className="mb-10 lg:mb-0 text-center lg:text-left">
-            <h3 className="text-5xl font-black mb-4 tracking-tighter">
-              TRANSFORM YOUR OFFICE.
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-8 mb-16">
+          {/* Brand Column */}
+          <div>
+            <h3 className="text-3xl font-black mb-4 tracking-tighter">
+              YUMECAV <span className="text-purple-500">.</span>
             </h3>
-            <p className="text-xl text-neutral-600 max-w-lg">
-              Bulk custom orders for agencies, startups, and design houses.
+            <p className="text-neutral-400 max-w-sm mb-8">
+              Default is death. We create aesthetic upgrades and digital artifacts for the new generation.
             </p>
+            <div className="flex items-center gap-4">
+               <a href="#" className="p-3 bg-neutral-900 rounded-full hover:bg-purple-600 transition-colors">
+                  <Instagram className="w-5 h-5" />
+               </a>
+               <a href="#" className="p-3 bg-neutral-900 rounded-full hover:bg-purple-600 transition-colors">
+                  <Twitter className="w-5 h-5" />
+               </a>
+            </div>
           </div>
 
-          <div className="flex flex-col items-center gap-4">
-            <button 
-              onClick={() => handleManualInquiry("Bulk B2B Inquiry")}
-              className="bg-neutral-900 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-purple-600 hover:scale-105 transition-all duration-300 shadow-2xl"
-            >
-              Get B2B Pricing
-            </button>
+          {/* Shop Links */}
+          <div className="md:justify-self-center">
+            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-neutral-500">Archive</h4>
+            <ul className="space-y-4">
+              <li><a href="#collection" className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium">Wall Art</a></li>
+              <li><a href="#collection" className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium">Stickers & Skins</a></li>
+              <li><a href="#drops" className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium">Limited Drops</a></li>
+            </ul>
+          </div>
+
+          {/* Support / B2B */}
+          <div className="md:justify-self-end">
+            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-neutral-500">Connect</h4>
+            <ul className="space-y-4">
+              <li>
+                <button onClick={() => handleManualInquiry("Bulk B2B Inquiry")} className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium text-left">
+                  B2B Pricing
+                </button>
+              </li>
+              <li><a href="#" className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium">Shipping & Returns</a></li>
+              <li><a href="#" className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium">Contact Us</a></li>
+            </ul>
           </div>
         </div>
 
-        <div className="border-t border-neutral-200 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-sm text-neutral-500">
-          <p>&copy; 2024 YUMECAV. All rights reserved.</p>
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-neutral-600 font-mono">
+          <p>&copy; {new Date().getFullYear()} YUMECAV. ALL RIGHTS RESERVED.</p>
+          <div className="flex gap-4 mt-4 md:mt-0">
+             <a href="#" className="hover:text-white transition-colors">PRIVACY</a>
+             <a href="#" className="hover:text-white transition-colors">TERMS</a>
+          </div>
         </div>
       </div>
     </footer>

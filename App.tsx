@@ -127,8 +127,33 @@ const App: React.FC = () => {
              <p className="text-neutral-400 uppercase tracking-widest text-xs font-bold">Featured artifacts from the current timeline.</p>
           </div>
 
-          {/* Stickers & Skins - Horizontal Scroll */}
+          {/* Posters - Matching Sector label */}
           <div className="mb-24">
+            <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-4">
+              <div className="flex items-center gap-3">
+                <ImageIcon className="text-purple-500 w-6 h-6" />
+                <h3 className="text-2xl font-bold tracking-widest uppercase italic">Wall Art</h3>
+              </div>
+              <span className="text-[10px] font-mono text-neutral-500 uppercase">Sector: 02_Prints</span>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {featuredPosters.map((product) => (
+                <ProductCard key={product.id} product={product} onOrder={() => addToCart(product)} />
+              ))}
+              <ExploreCard 
+                title="Gallery" 
+                subtitle="Browse All Prints" 
+                onClick={() => openCollection('Poster')}
+                bgImage="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop"
+              />
+            </div>
+          </div>
+
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-purple-900/50 to-transparent mb-24"></div>
+
+          {/* Stickers & Skins - Horizontal Scroll */}
+          <div>
             <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-4">
               <div className="flex items-center gap-3">
                 <Layers className="text-purple-500 w-6 h-6" />
@@ -163,31 +188,6 @@ const App: React.FC = () => {
                   />
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-purple-900/50 to-transparent mb-24"></div>
-
-          {/* Posters - Matching Sector label */}
-          <div>
-            <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-4">
-              <div className="flex items-center gap-3">
-                <ImageIcon className="text-purple-500 w-6 h-6" />
-                <h3 className="text-2xl font-bold tracking-widest uppercase italic">Wall Art</h3>
-              </div>
-              <span className="text-[10px] font-mono text-neutral-500 uppercase">Sector: 02_Prints</span>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {featuredPosters.map((product) => (
-                <ProductCard key={product.id} product={product} onOrder={() => addToCart(product)} />
-              ))}
-              <ExploreCard 
-                title="Gallery" 
-                subtitle="Browse All Prints" 
-                onClick={() => openCollection('Poster')}
-                bgImage="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop"
-              />
             </div>
           </div>
         </div>

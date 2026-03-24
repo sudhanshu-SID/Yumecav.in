@@ -104,13 +104,20 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onOrder }) => {
             <span className="text-[9px] text-neutral-500 uppercase">
               Price
             </span>
-            <p
-              className={`font-bold ${
-                isSticker ? 'text-xs md:text-sm' : 'text-lg'
-              }`}
-            >
-              ₹{product.price}
-            </p>
+            <div className="flex items-center gap-2">
+              <p
+                className={`font-bold ${
+                  isSticker ? 'text-xs md:text-sm' : 'text-lg'
+                }`}
+              >
+                ₹{product.price}
+              </p>
+              {product.originalPrice && (
+                <p className="text-neutral-500 line-through text-xs font-mono">
+                  ₹{product.originalPrice}
+                </p>
+              )}
+            </div>
           </div>
 
           <button
