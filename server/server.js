@@ -21,7 +21,19 @@ app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000' }));
 app.use(express.json());
 
 // --- Initialize Firebase Admin SDK ---
-const serviceAccount = require(process.env.FIREBASE_SERVICE_ACCOUNT || './firebase-service-account.json');
+let serviceAccount;
+if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+  try {
+    // If it's a raw JSON string (like in Render)
+    serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+  } catch (e) {
+    // Fallback if they provided a path instead
+    serviceAccount = require(process.env.FIREBASE_SERVICE_ACCOUNT);
+  }
+} else {
+  serviceAccount = require('./firebase-service-account.json');
+}
+
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
 });
