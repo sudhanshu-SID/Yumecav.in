@@ -17,7 +17,7 @@ function formatOrderId(id) {
 const app = express();
 
 // --- Middleware ---
-app.use(cors({ origin: 'http://localhost:3000' })); // Allow frontend
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000' }));
 app.use(express.json());
 
 // --- Initialize Firebase Admin SDK ---
@@ -88,9 +88,13 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
       });
     }
 
+    // --- Apply shipping fee ---
+    const shippingCost = total < 349 ? 49 : 0;
+    const finalTotal = total + shippingCost;
+
     // --- Create Razorpay Order ---
     const razorpayOrder = await razorpay.orders.create({
-      amount: Math.round(total * 100), // Razorpay expects amount in paise
+      amount: Math.round(finalTotal * 100), // Razorpay expects amount in paise
       currency: 'INR',
       receipt: `order_${Date.now()}`,
     });
@@ -110,7 +114,7 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
       .from('orders')
       .insert({
         user_id: req.user.uid,
-        total_amount: total,
+        total_amount: finalTotal,
         status: 'PENDING',
         order_number: nextOrderNumber,
         shipping_name: shippingDetails.name,

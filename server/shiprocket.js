@@ -138,7 +138,11 @@ async function createShiprocketOrder({
 }
 
 /**
- * Track a shipment by Shiprocket order ID
+ * Track a shipment by Shiprocket order ID.
+ * 
+ * IMPORTANT: Shiprocket returns tracking data nested under a dynamic key
+ * like { "YMC-00001": { tracking_data: { ... } } }.
+ * We normalize this into a flat, predictable structure for the frontend.
  */
 async function trackShipment(shiprocketOrderId) {
   const token = await getShiprocketToken();
@@ -157,7 +161,32 @@ async function trackShipment(shiprocketOrderId) {
     return null;
   }
 
-  return data;
+  // --- Normalize the response ---
+  // Shiprocket nests tracking under a dynamic order ID key.
+  // Extract the first value regardless of its key name.
+  try {
+    const keys = Object.keys(data);
+    if (keys.length === 0) return null;
+
+    const trackingRoot = data[keys[0]]; // e.g. data["YMC-00001"]
+    const trackingData = trackingRoot?.tracking_data || null;
+
+    if (!trackingData) return null;
+
+    // Return a clean, predictable structure
+    return {
+      current_status: trackingData.shipment_status?.toString() || null,
+      etd: trackingData.etd || null,
+      activities: (trackingData.shipment_track_activities || []).map(a => ({
+        status: a['sr-status'] || a.activity || '',
+        location: a.location || '',
+        date: a.date || '',
+      })),
+    };
+  } catch (err) {
+    console.error('Error normalizing Shiprocket tracking data:', err.message);
+    return null;
+  }
 }
 
 module.exports = { getShiprocketToken, createShiprocketOrder, trackShipment };
