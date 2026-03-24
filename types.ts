@@ -3,6 +3,7 @@ export interface Product {
   name: string;
   description: string;
   price: string;
+  originalPrice?: string;
   vibeScore: number;
   imageBefore: string;
   imageAfter: string;

@@ -27,6 +27,8 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
   const [error, setError] = useState('');
 
   const total = cartItems.reduce((sum, item) => sum + parseFloat(item.price) * item.quantity, 0);
+  const shippingCost = total < 349 ? 49 : 0;
+  const finalTotal = total + shippingCost;
 
   const handlePayment = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -175,7 +177,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
             </div>
 
             <button type="submit" disabled={loading} className="w-full bg-white text-black py-6 rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-purple-600 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-              {loading ? 'PROCESSING...' : `Proceed to Payment (${formatPrice(total)})`}
+              {loading ? 'PROCESSING...' : `Proceed to Payment (${formatPrice(finalTotal)})`}
             </button>
           </form>
 
@@ -190,10 +192,14 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
                   <span>{formatPrice(parseFloat(item.price) * item.quantity)}</span>
                 </div>
               ))}
+              <div className="flex justify-between items-center text-[10px] font-black uppercase border-t border-white/5 pt-4">
+                 <span className="text-neutral-400">Shipping</span>
+                 <span>{shippingCost === 0 ? 'FREE' : formatPrice(shippingCost)}</span>
+              </div>
             </div>
             <div className="border-t border-white/10 pt-6 flex justify-between items-end">
                <span className="text-xs font-black uppercase tracking-widest">Total Manifest</span>
-               <span className="text-3xl font-black tracking-tighter text-purple-500">{formatPrice(total)}</span>
+               <span className="text-3xl font-black tracking-tighter text-purple-500">{formatPrice(finalTotal)}</span>
             </div>
           </div>
         </div>

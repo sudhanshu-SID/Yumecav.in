@@ -12,13 +12,15 @@ interface CartContextType {
   setIsCartOpen: (isOpen: boolean) => void;
   MIN_ORDER: number;
   FREE_SHIP_THRESHOLD: number;
+  SHIPPING_FEE: number;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const MIN_ORDER = 99;
-  const FREE_SHIP_THRESHOLD = 299;
+  const FREE_SHIP_THRESHOLD = 349;
+  const SHIPPING_FEE = 49;
 
   // Initialize from LocalStorage
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
@@ -77,7 +79,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <CartContext.Provider value={{ 
-      cartItems, cartTotal, isCartOpen, addToCart, removeFromCart, updateQuantity, clearCart, setIsCartOpen, MIN_ORDER, FREE_SHIP_THRESHOLD 
+      cartItems, cartTotal, isCartOpen, addToCart, removeFromCart, updateQuantity, clearCart, setIsCartOpen, MIN_ORDER, FREE_SHIP_THRESHOLD, SHIPPING_FEE 
     }}>
       {children}
     </CartContext.Provider>

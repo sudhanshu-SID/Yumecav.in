@@ -35,12 +35,12 @@ const PRODUCTS = {
   29: { name: "Phantom Protocol", price: 19.00, type: "Sticker" },
   30: { name: "YUMECAV Core", price: 19.00, type: "Sticker" },
 
-  // Posters (IDs 1001-1005) — All ₹59.00
-  1001: { name: "Lewis Hemilton", price: 59.00, type: "Poster" },
-  1002: { name: "Wick", price: 59.00, type: "Poster" },
-  1003: { name: "Charles", price: 59.00, type: "Poster" },
-  1004: { name: "Men are brave", price: 59.00, type: "Poster" },
-  1005: { name: "John wick", price: 59.00, type: "Poster" },
+  // Posters (IDs 1001-1005) — All ₹79.00
+  1001: { name: "Lewis Hemilton", price: 79.00, type: "Poster" },
+  1002: { name: "Wick", price: 79.00, type: "Poster" },
+  1003: { name: "Charles", price: 79.00, type: "Poster" },
+  1004: { name: "Men are brave", price: 79.00, type: "Poster" },
+  1005: { name: "John wick", price: 79.00, type: "Poster" },
 };
 
 module.exports = PRODUCTS;
