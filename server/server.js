@@ -377,14 +377,14 @@ app.get('/api/track/:orderNumber', verifyFirebaseToken, async (req, res) => {
 });
 
 // ========================================
-// ROUTE: POST & GET /api/shiprocket-webhook
+// ROUTE: POST & GET /api/shipping-webhook
 // Receives automatic status updates from Shiprocket
 // ========================================
-app.get('/api/shiprocket-webhook', (req, res) => {
+app.get('/api/shipping-webhook', (req, res) => {
   res.status(200).send('Shiprocket Webhook Endpoint Active');
 });
 
-app.post('/api/shiprocket-webhook', async (req, res) => {
+app.post('/api/shipping-webhook', async (req, res) => {
   try {
     const payload = req.body;
     console.log('🔔 Shiprocket Webhook Received:', JSON.stringify(payload, null, 2));
