@@ -385,13 +385,16 @@ app.post('/api/shiprocket-webhook', async (req, res) => {
     const payload = req.body;
     console.log('🔔 Shiprocket Webhook Received:', JSON.stringify(payload, null, 2));
 
-    // Shiprocket sends awb, current_status, order_id (which is shiprocket_order_id in our DB)
+    // Shiprocket sends awb, current_status, order_id
     const shiprocketOrderId = payload.order_id;
     const currentStatus = payload.current_status;
     const awbNumber = payload.awb;
 
+    // When you click "Save" in Shiprocket, they send a dummy test payload.
+    // We MUST return 200 OK so they accept the URL.
     if (!shiprocketOrderId || !currentStatus) {
-       return res.status(400).json({ error: 'Missing required webhook fields' });
+       console.log('Dummy/test webhook received, returning 200 OK');
+       return res.status(200).json({ success: true, message: 'Endpoint verified' });
     }
 
     // Map Shiprocket Status to our UI Status
