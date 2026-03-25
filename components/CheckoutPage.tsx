@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Package, ArrowLeft } from 'lucide-react';
 import { CartItem, ShippingDetails } from '../types';
 import { formatPrice, loadRazorpay } from '../utils';
@@ -25,6 +25,14 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Preload the Razorpay SDK as soon as the checkout modal opens
+  // so the user doesn't wait for it to download when they click the button
+  useEffect(() => {
+    if (isOpen) {
+      loadRazorpay();
+    }
+  }, [isOpen]);
 
   const total = cartItems.reduce((sum, item) => sum + parseFloat(item.price) * item.quantity, 0);
   const shippingCost = total < 349 ? 49 : 0;

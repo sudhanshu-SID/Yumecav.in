@@ -105,22 +105,23 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
     const shippingCost = total < 349 ? 49 : 0;
     const finalTotal = total + shippingCost;
 
-    // --- Create Razorpay Order ---
-    const razorpayOrder = await razorpay.orders.create({
-      amount: Math.round(finalTotal * 100), // Razorpay expects amount in paise
-      currency: 'INR',
-      receipt: `order_${Date.now()}`,
-    });
+    // --- Run Razorpay and DB fetch concurrently to save time ---
+    const [razorpayOrder, maxOrderResponse] = await Promise.all([
+      razorpay.orders.create({
+        amount: Math.round(finalTotal * 100), // Razorpay expects amount in paise
+        currency: 'INR',
+        receipt: `order_${Date.now()}`,
+      }),
+      supabase
+        .from('orders')
+        .select('order_number')
+        .not('order_number', 'is', null)
+        .order('order_number', { ascending: false })
+        .limit(1)
+        .single()
+    ]);
 
-    // --- Generate next order number ---
-    const { data: maxOrder } = await supabase
-      .from('orders')
-      .select('order_number')
-      .not('order_number', 'is', null)
-      .order('order_number', { ascending: false })
-      .limit(1)
-      .single();
-    const nextOrderNumber = (maxOrder?.order_number || 0) + 1;
+    const nextOrderNumber = (maxOrderResponse?.data?.order_number || 0) + 1;
 
     // --- Save as PENDING order in Supabase ---
     const { data: order, error: orderError } = await supabase
