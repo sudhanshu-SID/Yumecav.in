@@ -7,12 +7,13 @@ import { useCart } from './CartContext';
 // Components
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
+import PosterRevealHero from './components/PosterRevealHero';
 import HeroSection from './components/HeroSection';
 import InfiniteMarquee from './components/InfiniteMarquee';
 import DropCountdown from './components/DropCountdown';
 import ProductCard from './components/ProductCard';
 import ExploreCard from './components/ExploreCard';
-import ShopTheLookInteractive from './components/ShopTheLookInteractive';
+// import ShopTheLookInteractive from './components/ShopTheLookInteractive';
 import SystemTerminal from './components/SystemTerminal';
 import UGCSection from './components/UGCSection';
 import CustomerShowcase from './components/CustomerShowcase';
@@ -47,7 +48,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-900 text-white font-sans selection:bg-purple-500 selection:text-white overflow-x-hidden cursor-none">
+    <div className="min-h-screen bg-neutral-900 text-white font-sans selection:bg-purple-500 selection:text-white cursor-none" style={{ overflowX: 'clip' }}>
       
       {/* --- Global Effects --- */}
       <div 
@@ -96,6 +97,9 @@ const App: React.FC = () => {
 
       {/* --- Hero Section --- */}
       <HeroSection />
+
+      {/* --- Cinematic Poster Reveal --- */}
+      <PosterRevealHero />
 
       {/* --- Infinite Marquee 1 --- */}
       <InfiniteMarquee text="ELEVATE YOUR REALITY • CUSTOM SKINS • LIMITED DROPS • ALL INDIA SHIPPING • DON'T BE BORING •" />
@@ -196,7 +200,7 @@ const App: React.FC = () => {
       {/* --- Infinite Marquee 2 --- */}
       <InfiniteMarquee text="EST 2024 • DESIGNED BY THE IDEAL FIRM • MANUFACTURED ON EARTH • FUTURE READY • YUMECAV •" reverse />
 
-      {/* --- Limited Drop Collages --- */}
+      {/* --- Limited Drop Collages (Temporarily Disabled) --- 
       <section id="drops" className="py-24 bg-neutral-900">
          <div className="container mx-auto px-6">
             <div className="mb-16 text-center max-w-2xl mx-auto">
@@ -223,6 +227,7 @@ const App: React.FC = () => {
             </div>
          </div>
       </section>
+      */}
 
       {/* --- Customer Showcase --- */}
       <CustomerShowcase />
