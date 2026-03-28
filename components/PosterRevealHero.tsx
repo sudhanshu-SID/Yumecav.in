@@ -199,12 +199,12 @@ const PosterRevealHero: React.FC = () => {
     >
       {/* ── Sticky Viewport ── */}
       <div
-        className="sticky top-0 left-0 w-full h-screen overflow-hidden bg-black"
+        className="sticky top-0 left-0 w-full h-screen overflow-hidden bg-black flex items-center justify-center"
       >
         {/* ── Background Img Element (replaces Canvas) ── */}
         <img
           ref={imgRef}
-          className="absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-500"
+          className="absolute top-0 left-0 w-full h-full object-contain md:object-cover object-center transition-opacity duration-500"
           style={{ 
             opacity: isFirstFrameReady ? 1 : 0,
             willChange: 'src' // hint to browser to optimize texture swapping
@@ -212,21 +212,6 @@ const PosterRevealHero: React.FC = () => {
           alt="Poster Reveal Animation"
           draggable={false}
         />
-
-        {/* ── Background Loader Progress Indicator ── */}
-        {!isLoaded && isFirstFrameReady && (
-           <div className="absolute top-4 right-4 z-50 flex items-center gap-3 bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
-              <div className="w-16 h-1 bg-white/10 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-purple-500 transition-all duration-300" 
-                  style={{ width: `${loadProgress}%` }}
-                />
-              </div>
-              <span className="text-[9px] font-mono text-white/50 uppercase tracking-widest">
-                Optimizing ({loadProgress}%)
-              </span>
-           </div>
-        )}
 
         {/* ── Story Overlays ── */}
         {isFirstFrameReady &&

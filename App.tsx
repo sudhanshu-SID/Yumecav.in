@@ -163,9 +163,10 @@ const App: React.FC = () => {
                 <Layers className="text-purple-500 w-6 h-6" />
                 <h3 className="text-2xl font-bold tracking-widest uppercase italic">Stickers & Skins</h3>
               </div>
-              <div className="flex items-center gap-6">
-                <div className="hidden md:flex items-center gap-2 text-[10px] text-neutral-500 font-bold uppercase tracking-widest animate-pulse">
-                  <span>Scroll Right</span>
+              <div className="flex items-center gap-3 md:gap-6">
+                <div className="flex items-center gap-1 md:gap-2 text-[10px] text-purple-400 font-bold uppercase tracking-widest animate-pulse">
+                  <span className="md:hidden">Swipe</span>
+                  <span className="hidden md:inline">Scroll Right</span>
                   <ChevronRight className="w-3 h-3" />
                 </div>
                 <span className="text-[10px] font-mono text-neutral-500 uppercase">Sector: 01_Skins</span>

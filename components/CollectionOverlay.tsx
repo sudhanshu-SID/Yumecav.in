@@ -152,6 +152,7 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
                 <div key={product.id} className="h-full">
                   <ProductCard 
                   product={product}
+                  compactButton={true}
                   onOrder={() => {
                    addToCart(product);
                    setIsCartOpen(true);
