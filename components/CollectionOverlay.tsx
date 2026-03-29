@@ -155,7 +155,6 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
                   compactButton={true}
                   onOrder={() => {
                    addToCart(product);
-                   setIsCartOpen(true);
                    }} />
                 </div>
               ))}
