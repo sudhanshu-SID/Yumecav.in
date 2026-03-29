@@ -119,13 +119,34 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
              </button>
              
              {/* Auth Button Mobile */}
-             <button 
-                onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : setIsAuthModalOpen(true)}
-                className="text-white hover:text-purple-500 transition-colors"
-                title={user ? "Account" : "Login"}
-              >
-               <UserIcon className={`w-5 h-5 ${user ? 'text-purple-500' : ''}`} />
-             </button>
+             <div className="relative">
+               <button 
+                  onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : setIsAuthModalOpen(true)}
+                  className="text-white hover:text-purple-500 transition-colors"
+                  title={user ? "Account" : "Login"}
+                >
+                 <UserIcon className={`w-5 h-5 ${user ? 'text-purple-500' : ''}`} />
+               </button>
+
+               {/* User Dropdown Menu Mobile */}
+               {user && isUserMenuOpen && (
+                 <div className="absolute right-0 top-10 bg-neutral-900 border border-white/10 rounded-xl shadow-2xl overflow-hidden min-w-[160px] z-50">
+                   <button 
+                     onClick={() => { setIsUserMenuOpen(false); onOpenOrders(); }}
+                     className="w-full px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest hover:bg-white/5 transition-colors flex items-center gap-2"
+                   >
+                     <Package className="w-3.5 h-3.5 text-purple-500" /> My Orders
+                   </button>
+                   <div className="h-px bg-white/5" />
+                   <button 
+                     onClick={() => { setIsUserMenuOpen(false); logout(); }}
+                     className="w-full px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest hover:bg-white/5 transition-colors text-red-400"
+                   >
+                     Logout
+                   </button>
+                 </div>
+               )}
+             </div>
 
              <button 
                 onClick={() => setIsCartOpen(true)}
