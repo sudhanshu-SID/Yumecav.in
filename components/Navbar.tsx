@@ -101,7 +101,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
 
             <button 
               onClick= {() => setIsCartOpen(true)}
-              className="relative group hover:text-purple-500 transition-colors p-1"
+              className="relative group hover:text-purple-500 transition-colors p-1 js-cart-icon"
               aria-label="Cart"
             >
               <ShoppingCart className={`w-5 h-5 ${cartCount > 0 ? 'fill-purple-500 text-purple-500' : ''} group-hover:scale-110 transition-transform`} />
@@ -114,7 +114,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
           </div>
 
           <div className="flex items-center gap-6 md:hidden">
-             <button onClick={onOpenSearch} className="text-white hover:text-purple-500 transition-colors">
+             <button onClick={onOpenSearch} aria-label="Search" className="text-white hover:text-purple-500 transition-colors">
                <Search className="w-5 h-5" />
              </button>
              
@@ -123,6 +123,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
                <button 
                   onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : setIsAuthModalOpen(true)}
                   className="text-white hover:text-purple-500 transition-colors"
+                  aria-label={user ? "Account" : "Login"}
                   title={user ? "Account" : "Login"}
                 >
                  <UserIcon className={`w-5 h-5 ${user ? 'text-purple-500' : ''}`} />
@@ -150,7 +151,8 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
 
              <button 
                 onClick={() => setIsCartOpen(true)}
-                className="relative text-white hover:text-purple-500 transition-colors"
+                aria-label="Cart"
+                className="relative text-white hover:text-purple-500 transition-colors js-cart-icon"
               >
               <ShoppingCart className={`w-5 h-5 ${cartCount > 0 ? 'fill-purple-500 text-purple-500' : ''}`} />
               {cartCount > 0 && (
@@ -159,7 +161,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
                 </span>
               )}
             </button>
-            <button className="text-white hover:text-purple-500 transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <button aria-label="Toggle Menu" className="text-white hover:text-purple-500 transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
