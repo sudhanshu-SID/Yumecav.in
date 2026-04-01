@@ -47,7 +47,7 @@ const HeroSection: React.FC = () => {
       </div>
       <div className="absolute inset-x-0 bottom-10 flex justify-center text-neutral-500 pointer-events-none">
         <div className="animate-bounce">
-          <span className="text-xs uppercase tracking-widest pl-1">Scroll</span>
+          <span className="text-xs uppercase tracking-widest pl-1 text-white/60 drop-shadow-md">Scroll</span>
         </div>
       </div>
     </div>

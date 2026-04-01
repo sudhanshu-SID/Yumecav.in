@@ -4,7 +4,7 @@ import { Product } from '../types';
 
 interface ProductCardProps {
   product: Product;
-  onOrder: () => void;
+  onOrder: (e: React.MouseEvent) => void;
   compactButton?: boolean;
 }
 
@@ -18,9 +18,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onOrder, compactButt
     >
       {/* Image Section */}
       <div
-        className={`relative ${
-          isSticker ? 'h-[160px] md:h-[220px]' : 'h-[300px] md:h-[400px]'
-        } overflow-hidden`}
+        className={`relative ${isSticker ? 'h-[160px] md:h-[220px]' : 'h-[300px] md:h-[400px]'
+          } overflow-hidden`}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-transparent to-transparent opacity-60 z-10 pointer-events-none"></div>
 
@@ -28,9 +27,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onOrder, compactButt
         <img
           src={product.imageAfter}
           alt={product.name}
-          className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-            isSticker ? 'grayscale-[20%] group-hover:grayscale-0' : ''
-          }`}
+          className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${isSticker ? 'grayscale-[20%] group-hover:grayscale-0' : ''
+            }`}
         />
 
         {/* Vibe Score (Posters only) */}
@@ -48,9 +46,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onOrder, compactButt
       <div className="p-3 md:p-4 md:px-5 flex flex-col justify-between" style={{ minHeight: isSticker ? 'auto' : '140px' }}>
         <div>
           <h3
-            className={`font-bold mb-1 truncate ${
-              isSticker ? 'text-xs md:text-sm' : 'text-lg md:text-xl'
-            }`}
+            className={`font-bold mb-1 truncate ${isSticker ? 'text-xs md:text-sm' : 'text-lg md:text-xl'
+              }`}
           >
             {product.name}
           </h3>
@@ -82,11 +79,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onOrder, compactButt
 
           <button
             onClick={onOrder}
-            className={`flex items-center justify-center gap-1.5 md:gap-2 bg-purple-600 hover:bg-purple-500 text-white rounded-lg font-bold transition-colors whitespace-nowrap shadow-lg shadow-purple-900/20 active:scale-95 ${
-              showCompactButton
+            aria-label={`Add ${product.name} to Bag`}
+            className={`flex items-center justify-center gap-1.5 md:gap-2 bg-purple-600 hover:bg-purple-500 text-white rounded-lg font-bold transition-colors whitespace-nowrap shadow-lg shadow-purple-900/20 active:scale-95 ${showCompactButton
                 ? 'px-3 py-1.5 md:px-4 md:py-2 text-[10px] md:text-xs'
                 : 'px-3 py-2 md:px-5 md:py-2.5 text-xs md:text-sm'
-            }`}
+              }`}
           >
             <ShoppingCart className={showCompactButton ? 'w-3 h-3 md:w-4 md:h-4' : 'w-3.5 h-3.5 md:w-4 md:h-4'} />
             {!showCompactButton && 'Add to Bag'}

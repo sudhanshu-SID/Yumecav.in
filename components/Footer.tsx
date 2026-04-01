@@ -16,10 +16,10 @@ const Footer: React.FC = () => {
               Default is death. We create aesthetic upgrades and digital artifacts for the new generation.
             </p>
             <div className="flex items-center gap-4">
-               <a href="#" className="p-3 bg-neutral-900 rounded-full hover:bg-purple-600 transition-colors">
+               <a href="#" aria-label="Instagram" className="p-3 bg-neutral-900 rounded-full hover:bg-purple-600 transition-colors">
                   <Instagram className="w-5 h-5" />
                </a>
-               <a href="#" className="p-3 bg-neutral-900 rounded-full hover:bg-purple-600 transition-colors">
+               <a href="#" aria-label="Twitter" className="p-3 bg-neutral-900 rounded-full hover:bg-purple-600 transition-colors">
                   <Twitter className="w-5 h-5" />
                </a>
             </div>
@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
 
           {/* Shop Links */}
           <div className="md:justify-self-center">
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-neutral-500">Archive</h4>
+            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-neutral-400">Archive</h4>
             <ul className="space-y-4">
               <li><a href="#collection" className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium">Wall Art</a></li>
               <li><a href="#collection" className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium">Stickers & Skins</a></li>
@@ -37,7 +37,7 @@ const Footer: React.FC = () => {
 
           {/* Support / B2B */}
           <div className="md:justify-self-end">
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-neutral-500">Connect</h4>
+            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-neutral-400">Connect</h4>
             <ul className="space-y-4">
               <li>
                 <button onClick={() => handleManualInquiry("Bulk B2B Inquiry")} className="text-neutral-300 hover:text-purple-400 transition-colors text-sm font-medium text-left">
@@ -50,7 +50,7 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-neutral-600 font-mono">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-neutral-500 font-mono">
           <p>&copy; {new Date().getFullYear()} YUMECAV. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-4 mt-4 md:mt-0">
              <a href="#" className="hover:text-white transition-colors">PRIVACY</a>

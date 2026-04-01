@@ -1,8 +1,10 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { X, Filter, Sparkles, LayoutGrid, StickyNote } from 'lucide-react';
 import { STICKERS, POSTERS } from '../constants';
-import ProductCard from './ProductCard';
+import { Product } from '../types';
 import { useCart } from '../CartContext';
+import { flyToCart } from '../cartAnimation';
+import ProductCard from './ProductCard';
 
 
 interface CollectionOverlayProps {
@@ -153,9 +155,9 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
                   <ProductCard 
                   product={product}
                   compactButton={true}
-                  onOrder={() => {
+                  onOrder={(e) => {
+                   flyToCart(e, product.imageAfter);
                    addToCart(product);
-                   setIsCartOpen(true);
                    }} />
                 </div>
               ))}
