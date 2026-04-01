@@ -150,71 +150,31 @@ export const STICKERS: Product[] = [
 ];
 
 export const POSTERS: Product[] = [
-  { 
-    id: 1001, 
-    name: "Lewis Hemilton", 
-    description: "A2 Matte poster featuring a long-exposure shot of Shibuya crossing. Deep blacks and neon hits.", 
-    price: "79.00", 
-    originalPrice: "99.00",
-    vibeScore: 9.4, 
-    imageBefore: "cars-1.jpeg", 
-    imageAfter: "cars-1.jpeg", 
-    tags: ["Matte Finish", "A2 Size"],
-    category: 'Cyberpunk',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 1002, 
-    name: "Wick", 
-    description: "Gallery wrap canvas print. Digital noise art inspired by CRT monitor decay.", 
-    price: "79.00", 
-    originalPrice: "99.00",
-    vibeScore: 9.7, 
-    imageBefore: "movies-2.jpeg", 
-    imageAfter: "movies-2.jpeg", 
-    tags: ["Gallery Wrap", "Archival Ink"],
-    category: 'Abstract',
-    type: 'Poster-Single'
-  },
-  { 
-    id: 1003, 
-    name: "Charles", 
-    description: "Minimalist geometric shapes meeting circuit board schematics. Clean, sharp, and intellectual.", 
-    price: "79.00", 
-    originalPrice: "99.00",
-    vibeScore: 9.1, 
-    imageBefore: "movies-1.jpeg", 
-    imageAfter: "movies-1.jpeg", 
-    tags: ["Minimalist", "Monochrome"],
-    category: 'Minimalist',
-    type: 'Poster-Single'
-  },
-  {
-    id: 1004,
-    name: "Men are brave",
-    description: "3-Panel split canvas set. A continuous panorama of a futuristic Neo-Tokyo warrior.",
-    price: "79.00",
-    originalPrice: "99.00",
-    vibeScore: 9.9,
-    imageBefore: "movies-3.jpeg",
-    imageAfter: "movies-3.jpeg",
-    tags: ["Split Canvas", "Triptych"],
-    category: 'Anime',
-    type: 'Poster-Split'
-  },
-  {
-    id: 1005,
-    name: "John wick",
-    description: "2-Panel set contrasting organic floral patterns with digital wireframes.",
-    price: "79.00",
-    originalPrice: "99.00",
-    vibeScore: 9.3,
-    imageBefore: "movies-4.jpeg",
-    imageAfter: "movies-4.jpeg",
-    tags: ["Split Canvas", "Nature-Tech"],
-    category: 'Abstract',
-    type: 'Poster-Split'
-  }
+  { id: 1001, name: "Charles Leclerc Orange F1", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.5, imageBefore: "/posters/CHARLES LECLERC ORANGE F1 A4 (1).png", imageAfter: "/posters/CHARLES LECLERC ORANGE F1 A4 (1).png", tags: ["Matte", "F1"], category: 'Sports', type: 'Poster-Single' },
+  { id: 1002, name: "Fallen Angel Blue", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.2, imageBefore: "/posters/FALLEN ANGEL BLUE A4.jpg (1).jpeg", imageAfter: "/posters/FALLEN ANGEL BLUE A4.jpg (1).jpeg", tags: ["Matte", "Art"], category: 'Abstract', type: 'Poster-Single' },
+  { id: 1003, name: "Ferrari 488 Gt3 Race Car", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.8, imageBefore: "/posters/FERRARI 488 GT3 RACE CAR A4 (1).png", imageAfter: "/posters/FERRARI 488 GT3 RACE CAR A4 (1).png", tags: ["Matte", "Auto"], category: 'Sports', type: 'Poster-Single' },
+  { id: 1004, name: "Interstellar Movie", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.9, imageBefore: "/posters/INTERSTELLAR MOVIE A4.jpg (1).jpeg", imageAfter: "/posters/INTERSTELLAR MOVIE A4.jpg (1).jpeg", tags: ["Matte", "Cinematic"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1005, name: "Johnwick Man Myth Legend Stare", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.7, imageBefore: "/posters/JOHNWICK MAN MYTH LEGENT STARE A4.jpg (1).jpeg", imageAfter: "/posters/JOHNWICK MAN MYTH LEGENT STARE A4.jpg (1).jpeg", tags: ["Matte", "Cinematic"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1006, name: "Johnwick Red Poster Gun Pointing", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.6, imageBefore: "/posters/JOHNWICK RED POSTER GUN POINTING A4.jpg (1).jpeg", imageAfter: "/posters/JOHNWICK RED POSTER GUN POINTING A4.jpg (1).jpeg", tags: ["Matte", "Action"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1007, name: "Joker Directed By Todd Phillips", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.8, imageBefore: "/posters/JOKER DIRECTED BY TODDPHILIP MOVIE.jpg (1).jpeg", imageAfter: "/posters/JOKER DIRECTED BY TODDPHILIP MOVIE.jpg (1).jpeg", tags: ["Matte", "Cinematic"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1008, name: "Lewis Hamilton F1 Amg Petronas", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.7, imageBefore: "/posters/LEWIS HAMILTON F1 AMG PETRONAS (1).png", imageAfter: "/posters/LEWIS HAMILTON F1 AMG PETRONAS (1).png", tags: ["Matte", "F1"], category: 'Sports', type: 'Poster-Single' },
+  { id: 1009, name: "Logan One Last Time", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.9, imageBefore: "/posters/LOGAN MARCH 13 MOVIE ONE LAST TIME A4.jpg (1).jpeg", imageAfter: "/posters/LOGAN MARCH 13 MOVIE ONE LAST TIME A4.jpg (1).jpeg", tags: ["Matte", "Cinematic"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1010, name: "Men Are Brave Batman", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.6, imageBefore: "/posters/MEN ARE BRAVE BATMAN A4.jpg (1).jpeg", imageAfter: "/posters/MEN ARE BRAVE BATMAN A4.jpg (1).jpeg", tags: ["Matte", "Comic"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1011, name: "Overthinking", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.2, imageBefore: "/posters/OVERTHINKING A4.jpg (1).jpeg", imageAfter: "/posters/OVERTHINKING A4.jpg (1).jpeg", tags: ["Matte", "Abstract"], category: 'Abstract', type: 'Poster-Single' },
+  { id: 1012, name: "Porsche Blue 911 Gt3rs", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.8, imageBefore: "/posters/PORSCHE BLUE 911 GT3RS (1).png", imageAfter: "/posters/PORSCHE BLUE 911 GT3RS (1).png", tags: ["Matte", "Auto"], category: 'Sports', type: 'Poster-Single' },
+  { id: 1013, name: "Radio Head", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.4, imageBefore: "/posters/RADIO HEAD A4.jpg (1).jpeg", imageAfter: "/posters/RADIO HEAD A4.jpg (1).jpeg", tags: ["Matte", "Music"], category: 'Music', type: 'Poster-Single' },
+  { id: 1014, name: "Retro Movie", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 8.8, imageBefore: "/posters/RETRO MOVIE A4.jpg (1).jpeg", imageAfter: "/posters/RETRO MOVIE A4.jpg (1).jpeg", tags: ["Matte", "Classic"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1015, name: "River Rain", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.0, imageBefore: "/posters/RIVER RAIN A4.jpg (1).jpeg", imageAfter: "/posters/RIVER RAIN A4.jpg (1).jpeg", tags: ["Matte", "Nature"], category: 'Abstract', type: 'Poster-Single' },
+  { id: 1016, name: "Rocky Glove", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.5, imageBefore: "/posters/ROCKY GLOVE A4.jpg (1).jpeg", imageAfter: "/posters/ROCKY GLOVE A4.jpg (1).jpeg", tags: ["Matte", "Sports"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1017, name: "Superman Omnio", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.4, imageBefore: "/posters/SUPERMAN OMNIO A4.jpg (1).jpeg", imageAfter: "/posters/SUPERMAN OMNIO A4.jpg (1).jpeg", tags: ["Matte", "Comic"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1018, name: "The Batman 2022", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.8, imageBefore: "/posters/THE BATMAN 2022 MOVIE A4.jpg (1).jpeg", imageAfter: "/posters/THE BATMAN 2022 MOVIE A4.jpg (1).jpeg", tags: ["Matte", "Dark"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1019, name: "The Brutalist Adrian", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.2, imageBefore: "/posters/THE BRUTALIST ADRIAN A4.jpg (1).jpeg", imageAfter: "/posters/THE BRUTALIST ADRIAN A4.jpg (1).jpeg", tags: ["Matte", "Architecture"], category: 'Abstract', type: 'Poster-Single' },
+  { id: 1020, name: "The Brutalist Stairs", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.3, imageBefore: "/posters/THE BRUTALIST STAIRS WALA A4.jpg (1).jpeg", imageAfter: "/posters/THE BRUTALIST STAIRS WALA A4.jpg (1).jpeg", tags: ["Matte", "Architecture"], category: 'Abstract', type: 'Poster-Single' },
+  { id: 1021, name: "The Monster Anime", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.6, imageBefore: "/posters/THE MONSTER ANIME A4.jpg (1).jpeg", imageAfter: "/posters/THE MONSTER ANIME A4.jpg (1).jpeg", tags: ["Matte", "Anime"], category: 'Anime', type: 'Poster-Single' },
+  { id: 1022, name: "The Neighbourhood Movie", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.5, imageBefore: "/posters/THE NEIGHBOURHOOD MOVIE A4.jpg (1).jpeg", imageAfter: "/posters/THE NEIGHBOURHOOD MOVIE A4.jpg (1).jpeg", tags: ["Matte", "Music"], category: 'Music', type: 'Poster-Single' },
+  { id: 1023, name: "The Way Of The Warrior Bushido", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.7, imageBefore: "/posters/THE WAY OF THE WARRIOR BUSHIDO CODE ANIME A4.jpg (1).jpeg", imageAfter: "/posters/THE WAY OF THE WARRIOR BUSHIDO CODE ANIME A4.jpg (1).jpeg", tags: ["Matte", "Anime"], category: 'Anime', type: 'Poster-Single' },
+  { id: 1024, name: "The Wolf Of Wallstreet", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.8, imageBefore: "/posters/THE WOLF OF WALLSTREET MOVIE A4.jpg (1).jpeg", imageAfter: "/posters/THE WOLF OF WALLSTREET MOVIE A4.jpg (1).jpeg", tags: ["Matte", "Money"], category: 'Cinematic', type: 'Poster-Single' },
+  { id: 1025, name: "Venom Jumping Black", description: "Premium A4 Archive Poster. High-fidelity gallery print.", price: "79.00", originalPrice: "99.00", vibeScore: 9.7, imageBefore: "/posters/VENOM JUMPING BLACK MOVIE A4 (1).png", imageAfter: "/posters/VENOM JUMPING BLACK MOVIE A4 (1).png", tags: ["Matte", "Action"], category: 'Cinematic', type: 'Poster-Single' }
 ];
 
 export const LOOKBOOKS: LookbookItem[] = [

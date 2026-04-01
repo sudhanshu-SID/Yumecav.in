@@ -42,12 +42,32 @@ const PRODUCTS = {
   29: { name: "Phantom Protocol", price: 19.00, type: "Sticker" },
   30: { name: "YUMECAV Core", price: 19.00, type: "Sticker" },
 
-  // Posters (IDs 1001-1005) — All ₹79.00
-  1001: { name: "Lewis Hemilton", price: 79.00, type: "Poster" },
-  1002: { name: "Wick", price: 79.00, type: "Poster" },
-  1003: { name: "Charles", price: 79.00, type: "Poster" },
-  1004: { name: "Men are brave", price: 79.00, type: "Poster" },
-  1005: { name: "John wick", price: 79.00, type: "Poster" },
+  // Posters (IDs 1001-1026) — All ₹79.00
+  1001: { name: "Charles Leclerc Orange F1", price: 79.00, type: "Poster" },
+  1002: { name: "Fallen Angel Blue", price: 79.00, type: "Poster" },
+  1003: { name: "Ferrari 488 Gt3 Race Car", price: 79.00, type: "Poster" },
+  1004: { name: "Interstellar Movie", price: 79.00, type: "Poster" },
+  1005: { name: "Johnwick Man Myth Legend Stare", price: 79.00, type: "Poster" },
+  1006: { name: "Johnwick Red Poster Gun Pointing", price: 79.00, type: "Poster" },
+  1007: { name: "Joker Directed By Todd Phillips", price: 79.00, type: "Poster" },
+  1008: { name: "Lewis Hamilton F1 Amg Petronas", price: 79.00, type: "Poster" },
+  1009: { name: "Logan One Last Time", price: 79.00, type: "Poster" },
+  1010: { name: "Men Are Brave Batman", price: 79.00, type: "Poster" },
+  1011: { name: "Overthinking", price: 79.00, type: "Poster" },
+  1012: { name: "Porsche Blue 911 Gt3rs", price: 79.00, type: "Poster" },
+  1013: { name: "Radio Head", price: 79.00, type: "Poster" },
+  1014: { name: "Retro Movie", price: 79.00, type: "Poster" },
+  1015: { name: "River Rain", price: 79.00, type: "Poster" },
+  1016: { name: "Rocky Glove", price: 79.00, type: "Poster" },
+  1017: { name: "Superman Omnio", price: 79.00, type: "Poster" },
+  1018: { name: "The Batman 2022", price: 79.00, type: "Poster" },
+  1019: { name: "The Brutalist Adrian", price: 79.00, type: "Poster" },
+  1020: { name: "The Brutalist Stairs", price: 79.00, type: "Poster" },
+  1021: { name: "The Monster Anime", price: 79.00, type: "Poster" },
+  1022: { name: "The Neighbourhood Movie", price: 79.00, type: "Poster" },
+  1023: { name: "The Way Of The Warrior Bushido", price: 79.00, type: "Poster" },
+  1024: { name: "The Wolf Of Wallstreet", price: 79.00, type: "Poster" },
+  1025: { name: "Venom Jumping Black", price: 79.00, type: "Poster" },
 };
 
 /**

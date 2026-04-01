@@ -41,7 +41,7 @@ const App: React.FC = () => {
   // Show all 30 stickers as requested
   const featuredStickers = STICKERS.slice(0, 30);
   // Keep posters limited for focus
-  const featuredPosters = POSTERS.slice(0, 20);
+  const featuredPosters = POSTERS.slice(0, 12);
 
   const openCollection = (type: string) => {
     setCollectionInitialType(type);
