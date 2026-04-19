@@ -35,7 +35,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
   }, [isOpen]);
 
   const total = cartItems.reduce((sum, item) => sum + parseFloat(item.price) * item.quantity, 0);
-  const shippingCost = total < 349 ? 49 : 0;
+  const shippingCost = total < 399 ? 69 : 0;
   const finalTotal = total + shippingCost;
 
   const handlePayment = async (e: React.FormEvent) => {

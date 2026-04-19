@@ -19,8 +19,8 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const MIN_ORDER = 99;
-  const FREE_SHIP_THRESHOLD = 349;
-  const SHIPPING_FEE = 49;
+  const FREE_SHIP_THRESHOLD = 399;
+  const SHIPPING_FEE = 69;
 
   // Initialize from LocalStorage
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {

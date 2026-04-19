@@ -102,7 +102,7 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
 
 
     // --- Apply shipping fee ---
-    const shippingCost = total < 349 ? 49 : 0;
+    const shippingCost = total < 399 ? 69 : 0;
     const finalTotal = total + shippingCost;
 
     // --- Run Razorpay and DB fetch concurrently to save time ---
