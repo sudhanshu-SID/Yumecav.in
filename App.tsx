@@ -19,6 +19,8 @@ import SystemTerminal from './components/SystemTerminal';
 import UGCSection from './components/UGCSection';
 import CustomerShowcase from './components/CustomerShowcase';
 import Footer from './components/Footer';
+import PolicyPage from './components/PolicyPage';
+import ContactPage from './components/ContactPage';
 import SearchCommandPalette from './components/SearchCommandPalette';
 import CollectionOverlay from './components/CollectionOverlay';
 import CheckoutPage from './components/CheckoutPage';
@@ -36,6 +38,8 @@ const App: React.FC = () => {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(false);
   const [orderSuccessData, setOrderSuccessData] = useState<{ orderId: string; amount: number; items: { name: string; quantity: number }[] } | null>(null);
+  const [activePolicyPage, setActivePolicyPage] = useState<'terms' | 'privacy' | 'refund' | 'shipping' | null>(null);
+  const [isContactOpen, setIsContactOpen] = useState(false);
 
 
   // Show all 30 stickers as requested
@@ -96,6 +100,12 @@ const App: React.FC = () => {
         onClose={() => setIsOrderHistoryOpen(false)}
       />
 
+      <PolicyPage
+        isOpen={activePolicyPage !== null}
+        onClose={() => setActivePolicyPage(null)}
+        policyType={activePolicyPage || 'terms'}
+      />
+
       {/* --- Main Document Landmark --- */}
       <main>
         {/* --- Hero Section --- */}
@@ -109,21 +119,6 @@ const App: React.FC = () => {
 
         {/* --- Drop Countdown --- */}
         <DropCountdown />
-
-        {/* --- Manifesto --- */}
-        <section id="vibe" className="py-24 bg-neutral-900 border-b border-white/5 relative overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px] pointer-events-none"></div>
-          <div className="container mx-auto px-6 text-center max-w-4xl relative z-10">
-            <h2 className="text-xs font-bold tracking-[0.3em] text-purple-500 mb-6 uppercase">The Philosophy</h2>
-            <p className="text-4xl md:text-6xl font-black leading-tight mb-8 tracking-tighter">
-              "DEFAULT IS <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">DEATH.</span>"
-            </p>
-            <p className="text-neutral-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-              Your devices are an extension of your mind. Why leave them factory standard? 
-              We create aesthetic upgrades for the new generation. Not just stickers—identity layers.
-            </p>
-          </div>
-        </section>
 
         {/* --- Collection Section --- */}
         <section id="collection" className="py-24 bg-neutral-900 relative">
@@ -163,9 +158,27 @@ const App: React.FC = () => {
                 />
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="w-full h-px bg-gradient-to-r from-transparent via-purple-900/50 to-transparent mb-24"></div>
+        {/* --- Manifesto --- */}
+        <section id="vibe" className="py-24 bg-neutral-900 border-b border-t border-white/5 relative overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+          <div className="container mx-auto px-6 text-center max-w-4xl relative z-10">
+            <h2 className="text-xs font-bold tracking-[0.3em] text-purple-500 mb-6 uppercase">The Philosophy</h2>
+            <p className="text-4xl md:text-6xl font-black leading-tight mb-8 tracking-tighter">
+              "DEFAULT IS <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">DEATH.</span>"
+            </p>
+            <p className="text-neutral-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+              Your devices are an extension of your mind. Why leave them factory standard? 
+              We create aesthetic upgrades for the new generation. Not just stickers—identity layers.
+            </p>
+          </div>
+        </section>
 
+        {/* --- Stickers & Skins Section --- */}
+        <section id="stickers" className="pb-24 pt-12 bg-neutral-900 relative">
+          <div className="container mx-auto px-6">
             {/* Stickers & Skins - Horizontal Scroll */}
             <div>
               <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-4">
@@ -228,7 +241,16 @@ const App: React.FC = () => {
       </main>
 
       {/* --- Footer --- */}
-      <Footer />
+      <Footer
+        onOpenOrders={() => setIsOrderHistoryOpen(true)}
+        onOpenPolicy={(type) => setActivePolicyPage(type)}
+        onOpenContact={() => setIsContactOpen(true)}
+      />
+
+      <ContactPage
+        isOpen={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+      />
     </div>
   );
 };

@@ -16,10 +16,10 @@ interface CollectionOverlayProps {
 const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
   isOpen,
   onClose,
-  initialType = 'Stickers',
+  initialType = 'Poster',
 }) => {
   const [filterType, setFilterType] = useState<string>(
-    initialType === 'All' ? 'Stickers' : initialType
+    initialType === 'All' ? 'Poster' : initialType
   );
   const [filterCategory, setFilterCategory] = useState<string>('All');
 
@@ -31,7 +31,7 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       // Sync with initialType but enforce Stickers/Poster only
-      const targetType = initialType === 'All' ? 'Stickers' : initialType;
+      const targetType = initialType === 'All' ? 'Poster' : initialType;
       setFilterType(targetType);
       setFilterCategory('All');
     } else {
@@ -72,7 +72,7 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] bg-neutral-900 flex flex-col md:flex-row overflow-hidden animate-fade-in">
+    <div className="fixed inset-0 z-40 pt-[72px] bg-neutral-900 flex flex-col md:flex-row overflow-hidden animate-fade-in">
       
       {/* Sidebar (Desktop) / Top Bar (Mobile) */}
       <div className="w-full md:w-80 bg-black/80 backdrop-blur-xl border-b md:border-b-0 md:border-r border-white/10 flex flex-col p-4 md:p-6 z-20 shrink-0">
@@ -91,8 +91,8 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
             </h3>
             <div className="flex md:flex-col gap-2">
               {[
-                { id: 'Stickers', label: 'Stickers', icon: StickyNote },
-                { id: 'Poster', label: 'Posters', icon: LayoutGrid }
+                { id: 'Poster', label: 'Posters', icon: LayoutGrid },
+                { id: 'Stickers', label: 'Stickers', icon: StickyNote }
               ].map(type => (
                 <button
                   key={type.id}
