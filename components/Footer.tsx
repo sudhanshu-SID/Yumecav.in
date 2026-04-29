@@ -113,7 +113,7 @@ const Footer: React.FC<FooterProps> = ({ onOpenOrders, onOpenPolicy, onOpenConta
           </div>
 
           {/* Support / Account */}
-          <div className="md:justify-self-end">
+          <div className="md:justify-self-center">
             <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-neutral-400">Support</h4>
             <ul className="space-y-4">
               <li>
