@@ -12,7 +12,8 @@ import { useEffect, useRef, useState } from 'react';
  */
 export function useImageSequence(
   totalFrames: number,
-  getFrameSrc: (index: number) => string
+  getFrameSrc: (index: number) => string,
+  shouldLoad: boolean = true
 ) {
   const [loadedFrames, setLoadedFrames] = useState<Set<number>>(new Set());
   const [loadProgress, setLoadProgress] = useState(0);
@@ -22,6 +23,8 @@ export function useImageSequence(
   const imageCacheRef = useRef<HTMLImageElement[]>([]);
 
   useEffect(() => {
+    // Don't start loading until signaled (lazy-loading gate)
+    if (!shouldLoad) return;
     let loadedCount = 0;
     const cache = new Array(totalFrames);
     imageCacheRef.current = cache;
@@ -92,7 +95,7 @@ export function useImageSequence(
         }
       });
     };
-  }, [totalFrames, getFrameSrc]);
+  }, [totalFrames, getFrameSrc, shouldLoad]);
 
   return { loadedFrames, isLoaded, loadProgress };
 }

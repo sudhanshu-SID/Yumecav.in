@@ -17,8 +17,8 @@ const Footer: React.FC<FooterProps> = ({ onOpenOrders, onOpenPolicy, onOpenConta
 
           {/* Brand + Contact Column */}
           <div className="lg:col-span-1">
-            <h3 className="text-3xl font-black mb-4 tracking-tighter">
-              YUMECAV <span className="text-purple-500">.</span>
+            <h3 className="text-4xl font-black mb-4 tracking-tighter italic">
+              YUME<span className="text-purple-500">CAV</span>
             </h3>
             <p className="text-neutral-400 max-w-sm mb-6 text-sm leading-relaxed">
               Default is death. We create aesthetic upgrades and digital artifacts for the new generation.

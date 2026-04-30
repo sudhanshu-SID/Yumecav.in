@@ -59,6 +59,7 @@ async function createShiprocketOrder({
   items,
   totalAmount,
   packageDimensions,
+  paymentMethod = 'Prepaid',
 }) {
   const token = await getShiprocketToken();
 
@@ -88,7 +89,7 @@ async function createShiprocketOrder({
     billing_phone: customerPhone,
     shipping_is_billing: true,
     order_items: orderItems,
-    payment_method: 'Prepaid',
+    payment_method: paymentMethod, // 'Prepaid' or 'COD'
     sub_total: totalAmount,
     length: packageDimensions.length,
     breadth: packageDimensions.breadth,

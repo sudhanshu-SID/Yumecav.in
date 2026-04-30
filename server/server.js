@@ -139,6 +139,7 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
         shipping_state: shippingDetails.state,
         shipping_pincode: shippingDetails.pincode,
         razorpay_order_id: razorpayOrder.id,
+        payment_method: 'prepaid',
       })
       .select()
       .single();
@@ -176,6 +177,169 @@ app.post('/api/create-order', verifyFirebaseToken, async (req, res) => {
   } catch (error) {
     console.error('Create order error:', error);
     res.status(500).json({ error: 'SERVER_ERROR: Could not create order' });
+  }
+});
+
+// ========================================
+// ROUTE: POST /api/create-cod-order
+// Creates a COD order (no Razorpay needed)
+// ========================================
+app.post('/api/create-cod-order', verifyFirebaseToken, async (req, res) => {
+  try {
+    const { cartItems, shippingDetails } = req.body;
+
+    if (!cartItems || !Array.isArray(cartItems) || cartItems.length === 0) {
+      return res.status(400).json({ error: 'INVALID_CART: Cart is empty' });
+    }
+
+    // --- Calculate true total from server-side product prices ---
+    let total = 0;
+    const verifiedItems = [];
+
+    for (const item of cartItems) {
+      const product = PRODUCTS[item.id];
+      if (!product) {
+        return res.status(400).json({ error: `PRODUCT_NOT_FOUND: ID ${item.id}` });
+      }
+      const itemTotal = product.price * item.quantity;
+      total += itemTotal;
+      verifiedItems.push({
+        product_id: item.id,
+        product_name: product.name,
+        quantity: item.quantity,
+        price: product.price,
+      });
+    }
+
+    // --- Apply shipping fee ---
+    const shippingCost = total < 399 ? 69 : 0;
+
+    // --- Apply 15% COD surcharge (calculated on product total, not shipping) ---
+    const codSurcharge = Math.round(total * 0.15);
+    const finalTotal = total + shippingCost + codSurcharge;
+
+    // --- Get next order number ---
+    const { data: maxOrderResponse } = await supabase
+      .from('orders')
+      .select('order_number')
+      .not('order_number', 'is', null)
+      .order('order_number', { ascending: false })
+      .limit(1)
+      .single();
+
+    const nextOrderNumber = (maxOrderResponse?.order_number || 0) + 1;
+
+    // --- Save COD order in Supabase ---
+    const { data: order, error: orderError } = await supabase
+      .from('orders')
+      .insert({
+        user_id: req.user.uid,
+        total_amount: finalTotal,
+        status: 'COD_CONFIRMED',
+        payment_method: 'cod',
+        order_number: nextOrderNumber,
+        shipping_name: shippingDetails.name,
+        shipping_email: shippingDetails.email,
+        shipping_phone: shippingDetails.phone,
+        shipping_address: shippingDetails.address,
+        shipping_city: shippingDetails.city,
+        shipping_state: shippingDetails.state,
+        shipping_pincode: shippingDetails.pincode,
+      })
+      .select()
+      .single();
+
+    if (orderError) {
+      console.error('Supabase COD order insert error:', orderError);
+      return res.status(500).json({ error: 'DB_ERROR: Failed to create COD order' });
+    }
+
+    // --- Save order items ---
+    const orderItemsData = verifiedItems.map(item => ({
+      order_id: order.id,
+      product_id: item.product_id,
+      product_name: item.product_name,
+      quantity: item.quantity,
+      price: item.price,
+    }));
+
+    const { error: itemsError } = await supabase
+      .from('order_items')
+      .insert(orderItemsData);
+
+    if (itemsError) {
+      console.error('Supabase order_items insert error:', itemsError);
+    }
+
+    const formattedOrderId = formatOrderId(nextOrderNumber);
+
+    // --- Send confirmation email (non-blocking) ---
+    try {
+      if (shippingDetails.email) {
+        sendOrderConfirmationEmail({
+          email: shippingDetails.email,
+          name: shippingDetails.name,
+          orderId: formattedOrderId,
+          items: verifiedItems,
+          totalAmount: finalTotal,
+          shippingAddress: shippingDetails.address,
+          pincode: shippingDetails.pincode,
+        });
+      }
+    } catch (emailErr) {
+      console.error('COD email trigger error:', emailErr.message);
+    }
+
+    // --- Create Shiprocket order as COD (non-blocking) ---
+    try {
+      const packageDims = getPackageDimensions(verifiedItems);
+      console.log(`🚚 Creating COD Shiprocket order for ${formattedOrderId}...`);
+
+      const shiprocketResult = await createShiprocketOrder({
+        orderId: formattedOrderId,
+        orderDate: new Date().toISOString(),
+        customerName: shippingDetails.name,
+        customerEmail: shippingDetails.email,
+        customerPhone: shippingDetails.phone,
+        shippingAddress: shippingDetails.address,
+        shippingCity: shippingDetails.city,
+        shippingState: shippingDetails.state,
+        shippingPincode: shippingDetails.pincode,
+        items: verifiedItems,
+        totalAmount: finalTotal,
+        packageDimensions: packageDims,
+        paymentMethod: 'COD',
+      });
+
+      if (shiprocketResult && shiprocketResult.shiprocketOrderId) {
+        await supabase
+          .from('orders')
+          .update({
+            shiprocket_order_id: String(shiprocketResult.shiprocketOrderId),
+            shipment_id: shiprocketResult.shipmentId ? String(shiprocketResult.shipmentId) : null,
+            awb_number: shiprocketResult.awbNumber || null,
+            courier_name: shiprocketResult.courierName || null,
+            shipping_status: 'PROCESSING',
+          })
+          .eq('id', order.id);
+
+        console.log(`✅ COD Shiprocket order created for ${formattedOrderId}`);
+      }
+    } catch (shipErr) {
+      console.error('❌ COD Shiprocket error:', shipErr.message);
+    }
+
+    // --- Return success to frontend ---
+    res.json({
+      success: true,
+      formattedOrderId,
+      amount: finalTotal * 100, // In paise for consistency
+      dbOrderId: order.id,
+    });
+
+  } catch (error) {
+    console.error('Create COD order error:', error);
+    res.status(500).json({ error: 'SERVER_ERROR: Could not create COD order' });
   }
 });
 

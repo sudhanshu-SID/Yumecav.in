@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Layers, Image as ImageIcon, ChevronRight } from 'lucide-react';
 import { NOISE_SVG_DATA_URI, STICKERS, POSTERS, LOOKBOOKS } from './constants';
 import { useCart } from './CartContext';
@@ -18,6 +18,9 @@ import ExploreCard from './components/ExploreCard';
 import SystemTerminal from './components/SystemTerminal';
 import UGCSection from './components/UGCSection';
 import CustomerShowcase from './components/CustomerShowcase';
+import AboutUs from './components/AboutUs';
+import CategoryNav from './components/CategoryNav';
+import CustomPosterSection from './components/CustomPosterSection';
 import Footer from './components/Footer';
 import PolicyPage from './components/PolicyPage';
 import ContactPage from './components/ContactPage';
@@ -40,6 +43,31 @@ const App: React.FC = () => {
   const [orderSuccessData, setOrderSuccessData] = useState<{ orderId: string; amount: number; items: { name: string; quantity: number }[] } | null>(null);
   const [activePolicyPage, setActivePolicyPage] = useState<'terms' | 'privacy' | 'refund' | 'shipping' | null>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
+
+  // Lazy-loading gate for PosterRevealHero
+  const posterSectionRef = useRef<HTMLDivElement>(null);
+  const [shouldLoadPoster, setShouldLoadPoster] = useState(false);
+
+  useEffect(() => {
+    const el = posterSectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadPoster(true);
+          observer.disconnect(); // Only need to trigger once
+        }
+      },
+      {
+        rootMargin: '600px 0px', // Start loading 600px before it enters viewport
+        threshold: 0,
+      }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
 
   // Show all 30 stickers as requested
@@ -111,8 +139,9 @@ const App: React.FC = () => {
         {/* --- Hero Section --- */}
         <HeroSection />
 
-        {/* --- Cinematic Poster Reveal --- */}
-        <PosterRevealHero />
+        {/* --- Community Upgrades (moved up for faster engagement) --- */}
+        <CustomerShowcase />
+
 
         {/* --- Infinite Marquee 1 --- */}
         <InfiniteMarquee text="ELEVATE YOUR REALITY • CUSTOM SKINS • LIMITED DROPS • ALL INDIA SHIPPING • DON'T BE BORING •" />
@@ -160,6 +189,12 @@ const App: React.FC = () => {
             </div>
           </div>
         </section>
+
+        {/* --- Category Quick Nav --- */}
+        <CategoryNav onOpenCollection={(type) => openCollection(type)} />
+
+        {/* --- Custom Poster / Sticker Request --- */}
+        <CustomPosterSection />
 
         {/* --- Manifesto --- */}
         <section id="vibe" className="py-24 bg-neutral-900 border-b border-t border-white/5 relative overflow-hidden">
@@ -230,8 +265,13 @@ const App: React.FC = () => {
         {/* --- Infinite Marquee 2 --- */}
         <InfiniteMarquee text="EST 2024 • DESIGNED BY THE IDEAL FIRM • MANUFACTURED ON EARTH • FUTURE READY • YUMECAV •" reverse />
 
-        {/* --- Customer Showcase --- */}
-        <CustomerShowcase />
+        {/* --- Cinematic Poster Reveal (lazy-loaded) --- */}
+        <div ref={posterSectionRef}>
+          <PosterRevealHero shouldLoad={shouldLoadPoster} />
+        </div>
+
+        {/* --- About Us --- */}
+        <AboutUs />
 
         {/* --- System Terminal --- */}
         <SystemTerminal />

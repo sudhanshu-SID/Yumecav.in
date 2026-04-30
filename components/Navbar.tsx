@@ -39,8 +39,18 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
       <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-neutral-900/90 backdrop-blur-md py-4 border-b border-white/10' : 'bg-transparent py-6'}`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
           <div className="text-2xl font-black tracking-tighter italic relative group cursor-pointer">
-            YUME<span className="text-purple-500">CAV</span>.
+            <span className="inline-block" style={{ animation: 'logoGlow 3s ease-in-out infinite' }}>YUME</span><span className="text-purple-500 inline-block" style={{ animation: 'logoPulse 2.5s ease-in-out infinite' }}>CAV</span>
             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
+            <style>{`
+              @keyframes logoPulse {
+                0%, 100% { text-shadow: 0 0 0px rgba(168,85,247,0); }
+                50% { text-shadow: 0 0 12px rgba(168,85,247,0.6), 0 0 24px rgba(168,85,247,0.3); }
+              }
+              @keyframes logoGlow {
+                0%, 100% { text-shadow: none; }
+                50% { text-shadow: 0 0 8px rgba(168,85,247,0.15); }
+              }
+            `}</style>
           </div>
           
           <div className="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase items-center">

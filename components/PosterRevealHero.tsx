@@ -41,7 +41,11 @@ const STORY_BEATS = [
 // ─────────────────────────────────────────────────────────────
 // COMPONENT
 // ─────────────────────────────────────────────────────────────
-const PosterRevealHero: React.FC = () => {
+interface PosterRevealHeroProps {
+  shouldLoad?: boolean;
+}
+
+const PosterRevealHero: React.FC<PosterRevealHeroProps> = ({ shouldLoad = true }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -56,7 +60,7 @@ const PosterRevealHero: React.FC = () => {
   const [activeBeat, setActiveBeat] = useState<number | null>(null);
 
   // Image sequence preloading (progressive)
-  const { loadedFrames, isLoaded, loadProgress } = useImageSequence(TOTAL_FRAMES, getFrameSrc);
+  const { loadedFrames, isLoaded, loadProgress } = useImageSequence(TOTAL_FRAMES, getFrameSrc, shouldLoad);
 
   // Check if first frame is ready
   const isFirstFrameReady = loadedFrames.has(0);
