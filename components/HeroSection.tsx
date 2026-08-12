@@ -16,15 +16,13 @@ const HeroSection: React.FC = () => {
   }, [words.length]);
 
   // Prepare data for the bundles
-  const topPosters = POSTERS.slice(0, 15);
-  const topStickers = STICKERS.slice(0, 15);
+  const [topPosters, setTopPosters] = useState(POSTERS.slice(0, 15));
 
-  // Mixed bundle for mobile (alternating)
-  const mixedBundle = [];
-  for(let i=0; i<15; i++) {
-    if (topPosters[i]) mixedBundle.push(topPosters[i]);
-    if (topStickers[i]) mixedBundle.push(topStickers[i]);
-  }
+  useEffect(() => {
+    // Shuffle posters on mount to randomize the interactive bundle every page load
+    const shuffledPosters = [...POSTERS].sort(() => 0.5 - Math.random());
+    setTopPosters(shuffledPosters.slice(0, 15));
+  }, []);
 
   return (
     <div className="relative min-h-[100vh] flex flex-col justify-center items-center overflow-hidden bg-neutral-900 pt-24 pb-12 md:py-0">
@@ -82,16 +80,8 @@ const HeroSection: React.FC = () => {
           </a>
         </div>
 
-        {/* Desktop: Stickers Bundle (Hidden on Mobile) */}
-        <div className="hidden md:flex flex-1 justify-start perspective-1000 order-3">
-           <div className="relative ml-2 lg:ml-12 mt-32 lg:mt-48 -rotate-[8deg] hover:-rotate-[4deg] transition-transform duration-700 hover:scale-105 z-20">
-             <InteractiveBundle items={topStickers} exitDirection="right" className="w-[180px] h-[260px] lg:w-[220px] lg:h-[320px]" />
-             <div className="absolute -top-6 -right-6 bg-pink-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full rotate-12 shadow-[0_0_20px_rgba(219,39,119,0.5)] flex items-center gap-2 z-50">
-               Tap / Swipe Skins
-               <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>
-             </div>
-           </div>
-        </div>
+        {/* Dummy div to balance flex layout and keep text centered */}
+        <div className="hidden md:block flex-1 order-3"></div>
 
       </div>
 

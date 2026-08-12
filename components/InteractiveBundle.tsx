@@ -85,9 +85,18 @@ const InteractiveBundle: React.FC<InteractiveBundleProps> = ({
                 className="w-full h-full object-cover pointer-events-none"
               />
               {/* Product Info Overlay */}
-              <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                <p className="text-white font-bold text-sm tracking-wider uppercase truncate">{item.name}</p>
-                <p className="text-amber-400 text-[10px] font-mono tracking-widest uppercase">{item.category}</p>
+              <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent flex justify-between items-end">
+                <div className="pr-2">
+                  <p className="text-white font-bold text-sm tracking-wider uppercase truncate max-w-[120px] lg:max-w-[160px]">{item.name}</p>
+                  <p className="text-amber-400 text-[10px] font-mono tracking-widest uppercase">{item.category}</p>
+                </div>
+                <a 
+                  href="#collection"
+                  onClick={(e) => e.stopPropagation()} // Prevent card swipe when clicking button
+                  className="bg-amber-500 hover:bg-white text-black text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest transition-colors shadow-lg active:scale-95 shrink-0"
+                >
+                  Explore
+                </a>
               </div>
             </motion.div>
           );
