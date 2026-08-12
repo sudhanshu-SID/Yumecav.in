@@ -9,7 +9,7 @@ const SystemTerminal: React.FC = () => {
     <section id="data-bank" className="py-24 bg-neutral-900 border-y border-white/5">
        <div className="container mx-auto px-6 max-w-4xl">
           <div className="flex items-center gap-3 mb-10">
-             <Terminal className="text-purple-500 w-6 h-6" />
+             <Terminal className="text-amber-500 w-6 h-6" />
              <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-widest">Data_Bank // FAQ</h2>
           </div>
 
@@ -26,9 +26,9 @@ const SystemTerminal: React.FC = () => {
              <div className="p-6 md:p-10 space-y-6">
                 {FAQS.map((item, index) => (
                    <div key={index} className="group cursor-pointer" onClick={() => setActiveTab(activeTab === index ? -1 : index)}>
-                      <div className="flex items-start gap-2 text-purple-400 mb-2">
+                      <div className="flex items-start gap-2 text-amber-400 mb-2">
                          <span className="mt-1">{'>'}</span>
-                         <h3 className={`font-bold uppercase tracking-wider transition-colors ${activeTab === index ? 'text-purple-300' : 'text-purple-400'}`}>
+                         <h3 className={`font-bold uppercase tracking-wider transition-colors ${activeTab === index ? 'text-amber-300' : 'text-amber-400'}`}>
                            {item.question}
                          </h3>
                          {activeTab !== index && <span className="animate-pulse">_</span>}

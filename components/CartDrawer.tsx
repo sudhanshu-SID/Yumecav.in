@@ -53,8 +53,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
         {/* HEADER */}
         <div className="p-6 border-b border-white/10 flex justify-between items-center bg-black/20 backdrop-blur-md">
           <div className="flex items-center gap-3">
-             <div className="p-2 bg-purple-600/20 rounded-lg border border-purple-500/30">
-               <ShoppingBag className="w-5 h-5 text-purple-500" />
+             <div className="p-2 bg-amber-600/20 rounded-lg border border-amber-500/30">
+               <ShoppingBag className="w-5 h-5 text-amber-500" />
              </div>
              <div>
                <h2 className="text-xl font-black uppercase tracking-tighter italic leading-none">Your Bag</h2>
@@ -74,7 +74,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
                  <Zap className="w-3 h-3 animate-pulse" /> Add ₹{amountToUnlock} to unlock checkout
                </span>
             ) : cartTotal < FREE_SHIP_THRESHOLD ? (
-               <span className="text-[10px] font-black uppercase tracking-[0.15em] text-purple-400 flex items-center gap-2">
+               <span className="text-[10px] font-black uppercase tracking-[0.15em] text-amber-400 flex items-center gap-2">
                  <Package className="w-3 h-3" /> ₹{amountToFreeShip} for Free Shipping
                </span>
             ) : (
@@ -103,12 +103,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
               <div className="py-20 flex flex-col items-center justify-center text-center opacity-40">
                 <Package className="w-12 h-12 mb-4 stroke-1" />
                 <p className="font-black uppercase tracking-[0.3em] text-xs">Bag is Empty</p>
-                <button onClick={() => setIsCartOpen(false)} className="mt-4 text-[10px] text-purple-500 border-b border-purple-500 uppercase font-black tracking-widest pb-1">Start Upgrading</button>
+                <button onClick={() => setIsCartOpen(false)} className="mt-4 text-[10px] text-amber-500 border-b border-amber-500 uppercase font-black tracking-widest pb-1">Start Upgrading</button>
               </div>
             ) : (
               cartItems.map((item) => (
                 <div key={item.id} className="flex gap-4 group">
-                  <div className="w-20 h-20 bg-neutral-800 rounded-xl overflow-hidden shrink-0 border border-white/5 group-hover:border-purple-500/30 transition-colors">
+                  <div className="w-20 h-20 bg-neutral-800 rounded-xl overflow-hidden shrink-0 border border-white/5 group-hover:border-amber-500/30 transition-colors">
                     <img src={item.imageAfter} alt={item.name} className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500" />
                   </div>
                   <div className="flex-1 flex flex-col justify-between py-0.5">
@@ -144,14 +144,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
             </div>
             <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
               {lowestPriceProducts.map(item => (
-                <div key={item.id} className="min-w-[130px] bg-neutral-800 rounded-xl p-3 border border-white/5 hover:border-purple-500/50 transition-all group">
+                <div key={item.id} className="min-w-[130px] bg-neutral-800 rounded-xl p-3 border border-white/5 hover:border-amber-500/50 transition-all group">
                   <div className="w-full h-20 rounded-lg overflow-hidden mb-3">
                     <img src={item.imageAfter} alt={item.name} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" />
                   </div>
                   <div className="text-[9px] font-black uppercase tracking-tight mb-1 truncate">{item.name}</div>
-                  <div className="text-[10px] font-black text-purple-400 mb-2">{formatPrice(item.price)}</div>
+                  <div className="text-[10px] font-black text-amber-400 mb-2">{formatPrice(item.price)}</div>
                   <button 
-                    className="w-full bg-white text-black py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-purple-600 hover:text-white transition-all active:scale-95" 
+                    className="w-full bg-white text-black py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-amber-600 hover:text-white transition-all active:scale-95" 
                     onClick={() => addToCart(item as Product)}
                   >
                     + Add
@@ -173,7 +173,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
           </div>
           
           <button 
-            className={`w-full py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 transition-all active:scale-95 shadow-2xl ${cartTotal < MIN_ORDER ? 'bg-neutral-800 text-neutral-600 cursor-not-allowed border border-white/5' : 'bg-white text-black hover:bg-purple-600 hover:text-white'}`}
+            className={`w-full py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 transition-all active:scale-95 shadow-2xl ${cartTotal < MIN_ORDER ? 'bg-neutral-800 text-neutral-600 cursor-not-allowed border border-white/5' : 'bg-white text-black hover:bg-amber-600 hover:text-white'}`}
             disabled={cartTotal < MIN_ORDER}
             // onClick={() => { setIsCartOpen(false); onCheckout(); }}
             onClick={() => { setIsCartOpen(false); onCheckout(); }}

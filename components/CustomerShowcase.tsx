@@ -11,7 +11,7 @@ const ShowcaseCard: React.FC<{ imageUrl: string; user: string }> = ({ imageUrl, 
     {/* Minimal overlay for text readability on hover */}
     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
     <div className="absolute bottom-3 left-3 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-      <p className="text-purple-400 font-bold text-[10px] md:text-xs tracking-widest">{user}</p>
+      <p className="text-amber-400 font-bold text-[10px] md:text-xs tracking-widest">{user}</p>
     </div>
   </div>
 );
@@ -24,7 +24,7 @@ const CustomerShowcase: React.FC = () => {
   return (
     <section className="py-20 bg-neutral-900 border-t border-white/5 overflow-hidden">
       <div className="container mx-auto px-6 mb-12 text-center">
-        <h2 className="text-xs font-bold tracking-[0.4em] text-purple-500 mb-4 uppercase">In The Wild</h2>
+        <h2 className="text-xs font-bold tracking-[0.4em] text-amber-500 mb-4 uppercase">In The Wild</h2>
         <p className="text-3xl md:text-5xl font-black tracking-tighter uppercase">Community Upgrades</p>
       </div>
 

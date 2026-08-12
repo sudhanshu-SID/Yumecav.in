@@ -81,7 +81,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-900 text-white font-sans selection:bg-purple-500 selection:text-white cursor-none" style={{ overflowX: 'clip' }}>
+    <div className="min-h-screen bg-neutral-900 text-white font-sans selection:bg-amber-500 selection:text-white cursor-none" style={{ overflowX: 'clip' }}>
       
       {/* --- Global Effects --- */}
       <div 
@@ -154,7 +154,7 @@ const App: React.FC = () => {
           <div className="container mx-auto px-6">
             <div className="mb-20">
                <h2 className="text-4xl md:text-6xl font-black tracking-tighter mb-4">THE ARCHIVE</h2>
-               <div className="h-1 w-24 bg-purple-500 mb-6"></div>
+               <div className="h-1 w-24 bg-amber-500 mb-6"></div>
                <p className="text-neutral-400 uppercase tracking-widest text-xs font-bold">Featured artifacts from the current timeline.</p>
             </div>
 
@@ -162,7 +162,7 @@ const App: React.FC = () => {
             <div className="mb-24">
               <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <ImageIcon className="text-purple-500 w-6 h-6" />
+                  <ImageIcon className="text-amber-500 w-6 h-6" />
                   <h3 className="text-2xl font-bold tracking-widest uppercase italic">Wall Art</h3>
                 </div>
                 <span className="text-[10px] font-mono text-neutral-500 uppercase">Sector: 02_Prints</span>
@@ -198,11 +198,11 @@ const App: React.FC = () => {
 
         {/* --- Manifesto --- */}
         <section id="vibe" className="py-24 bg-neutral-900 border-b border-t border-white/5 relative overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-900/10 rounded-full blur-[120px] pointer-events-none"></div>
           <div className="container mx-auto px-6 text-center max-w-4xl relative z-10">
-            <h2 className="text-xs font-bold tracking-[0.3em] text-purple-500 mb-6 uppercase">The Philosophy</h2>
+            <h2 className="text-xs font-bold tracking-[0.3em] text-amber-500 mb-6 uppercase">The Philosophy</h2>
             <p className="text-4xl md:text-6xl font-black leading-tight mb-8 tracking-tighter">
-              "DEFAULT IS <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">DEATH.</span>"
+              "DEFAULT IS <span className="text-amber-500">DEATH.</span>"
             </p>
             <p className="text-neutral-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
               Your devices are an extension of your mind. Why leave them factory standard? 
@@ -218,11 +218,11 @@ const App: React.FC = () => {
             <div>
               <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <Layers className="text-purple-500 w-6 h-6" />
+                  <Layers className="text-amber-500 w-6 h-6" />
                   <h3 className="text-2xl font-bold tracking-widest uppercase italic">Stickers & Skins</h3>
                 </div>
                 <div className="flex items-center gap-3 md:gap-6">
-                  <div className="flex items-center gap-1 md:gap-2 text-[10px] text-purple-400 font-bold uppercase tracking-widest animate-pulse">
+                  <div className="flex items-center gap-1 md:gap-2 text-[10px] text-amber-400 font-bold uppercase tracking-widest animate-pulse">
                     <span className="md:hidden">Swipe</span>
                     <span className="hidden md:inline">Scroll Right</span>
                     <ChevronRight className="w-3 h-3" />

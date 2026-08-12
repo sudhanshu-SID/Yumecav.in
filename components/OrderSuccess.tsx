@@ -61,7 +61,7 @@ const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderDetai
       ))}
 
       {/* Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-amber-600/20 rounded-full blur-[150px] pointer-events-none" />
 
       {/* Content */}
       <div className={`relative text-center max-w-lg mx-auto px-6 transition-all duration-700 ${showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -77,25 +77,25 @@ const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderDetai
 
         {/* Heading */}
         <div className="flex items-center justify-center gap-2 mb-2">
-          <Sparkles className="w-5 h-5 text-purple-400" />
-          <h1 className="text-xs font-black uppercase tracking-[0.4em] text-purple-400">Order Confirmed</h1>
-          <Sparkles className="w-5 h-5 text-purple-400" />
+          <Sparkles className="w-5 h-5 text-amber-400" />
+          <h1 className="text-xs font-black uppercase tracking-[0.4em] text-amber-400">Order Confirmed</h1>
+          <Sparkles className="w-5 h-5 text-amber-400" />
         </div>
         <p className="text-4xl md:text-5xl font-black tracking-tighter mb-8">
-          Thank You<span className="text-purple-500">.</span>
+          Thank You<span className="text-amber-500">.</span>
         </p>
 
         {/* Order Card */}
         <div className="bg-neutral-900/80 border border-white/10 rounded-2xl p-6 mb-8 text-left backdrop-blur-sm">
           <div className="flex items-center gap-3 mb-4 pb-4 border-b border-white/5">
-            <Package className="w-5 h-5 text-purple-500" />
+            <Package className="w-5 h-5 text-amber-500" />
             <div>
               <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest">Order ID</p>
               <p className="text-xs font-mono font-bold text-neutral-300">{orderDetails.orderId}</p>
             </div>
             <div className="ml-auto text-right">
               <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest">Amount Paid</p>
-              <p className="text-lg font-black text-purple-500 tracking-tight">{formatPrice(orderDetails.amount / 100)}</p>
+              <p className="text-lg font-black text-amber-500 tracking-tight">{formatPrice(orderDetails.amount / 100)}</p>
             </div>
           </div>
 
@@ -114,14 +114,14 @@ const OrderSuccess: React.FC<OrderSuccessProps> = ({ isOpen, onClose, orderDetai
         <p className="text-xs text-neutral-500 mb-2">
           A confirmation email has been sent to your inbox.
         </p>
-        <p className="text-xs text-purple-400/70 mb-6 flex items-center justify-center gap-1.5">
+        <p className="text-xs text-amber-400/70 mb-6 flex items-center justify-center gap-1.5">
           <span>🚚</span> Your order is being processed for shipment. Track it from <span className="font-bold underline underline-offset-2">My Orders</span>.
         </p>
 
         {/* CTA */}
         <button
           onClick={onClose}
-          className="group inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-purple-600 hover:text-white transition-all duration-300"
+          className="group inline-flex items-center gap-3 bg-white text-black px-8 py-4 rounded-xl font-black uppercase tracking-widest text-xs hover:bg-amber-600 hover:text-white transition-all duration-300"
         >
           Continue Shopping
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -67,16 +67,16 @@ const CustomPosterSection: React.FC = () => {
   return (
     <section id="customize" className="py-24 bg-neutral-900 relative overflow-hidden">
       {/* Background */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-purple-900/10 via-transparent to-transparent rounded-full blur-[100px] pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-amber-900/10 via-transparent to-transparent rounded-full blur-[100px] pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-pink-900/10 via-transparent to-transparent rounded-full blur-[100px] pointer-events-none"></div>
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <h2 className="text-xs font-bold tracking-[0.4em] text-purple-500 mb-4 uppercase">Your Vision, Our Craft</h2>
+          <h2 className="text-xs font-bold tracking-[0.4em] text-amber-500 mb-4 uppercase">Your Vision, Our Craft</h2>
           <p className="text-3xl md:text-5xl font-black tracking-tighter uppercase mb-4 leading-tight">
             Design Your 
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500"> Own</span>
+            <span className="text-amber-500"> Own</span>
           </p>
           <p className="text-neutral-400 text-sm md:text-base leading-relaxed max-w-xl">
             Upload your favorite image and we'll turn it into a premium poster or sticker. 
@@ -98,7 +98,7 @@ const CustomPosterSection: React.FC = () => {
                   onClick={() => setProductType('poster')}
                   className={`p-4 rounded-xl border-2 transition-all duration-300 text-left ${
                     productType === 'poster'
-                      ? 'border-purple-500 bg-purple-500/10'
+                      ? 'border-amber-500 bg-amber-500/10'
                       : 'border-white/10 bg-neutral-800/50 hover:border-white/20'
                   }`}
                 >
@@ -109,7 +109,7 @@ const CustomPosterSection: React.FC = () => {
                   onClick={() => setProductType('sticker')}
                   className={`p-4 rounded-xl border-2 transition-all duration-300 text-left ${
                     productType === 'sticker'
-                      ? 'border-purple-500 bg-purple-500/10'
+                      ? 'border-amber-500 bg-amber-500/10'
                       : 'border-white/10 bg-neutral-800/50 hover:border-white/20'
                   }`}
                 >
@@ -132,7 +132,7 @@ const CustomPosterSection: React.FC = () => {
                       onClick={() => setSelectedSize(size.id)}
                       className={`p-3 rounded-xl border-2 transition-all duration-300 text-center ${
                         selectedSize === size.id
-                          ? 'border-purple-500 bg-purple-500/10'
+                          ? 'border-amber-500 bg-amber-500/10'
                           : 'border-white/10 bg-neutral-800/50 hover:border-white/20'
                       }`}
                     >
@@ -153,7 +153,7 @@ const CustomPosterSection: React.FC = () => {
               {/* Upload Zone */}
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="group relative border-2 border-dashed border-white/10 hover:border-purple-500/40 rounded-2xl p-8 text-center cursor-pointer transition-all duration-300 hover:bg-purple-500/5"
+                className="group relative border-2 border-dashed border-white/10 hover:border-amber-500/40 rounded-2xl p-8 text-center cursor-pointer transition-all duration-300 hover:bg-amber-500/5"
               >
                 <input
                   ref={fileInputRef}
@@ -163,7 +163,7 @@ const CustomPosterSection: React.FC = () => {
                   onChange={handleFileSelect}
                   className="hidden"
                 />
-                <Upload className="w-8 h-8 text-neutral-500 group-hover:text-purple-400 mx-auto mb-3 transition-colors duration-300" />
+                <Upload className="w-8 h-8 text-neutral-500 group-hover:text-amber-400 mx-auto mb-3 transition-colors duration-300" />
                 <p className="text-xs font-bold text-neutral-400 group-hover:text-white transition-colors mb-1">
                   Drop your images here or click to browse
                 </p>
@@ -199,14 +199,14 @@ const CustomPosterSection: React.FC = () => {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Any special instructions? Color adjustments, text overlay, border style..."
-                className="w-full bg-neutral-800/50 border border-white/10 rounded-xl p-4 text-xs text-white placeholder:text-neutral-600 focus:border-purple-500 outline-none min-h-[80px] resize-none transition-colors"
+                className="w-full bg-neutral-800/50 border border-white/10 rounded-xl p-4 text-xs text-white placeholder:text-neutral-600 focus:border-amber-500 outline-none min-h-[80px] resize-none transition-colors"
               />
             </div>
 
             {/* Submit Button */}
             <button
               onClick={handleSubmit}
-              className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white py-5 rounded-2xl font-black uppercase tracking-[0.15em] transition-all duration-300 flex items-center justify-center gap-3 group shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30"
+              className="w-full bg-gradient-to-r from-amber-600 to-pink-600 hover:from-amber-500 hover:to-pink-500 text-white py-5 rounded-2xl font-black uppercase tracking-[0.15em] transition-all duration-300 flex items-center justify-center gap-3 group shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30"
             >
               <MessageCircle className="w-5 h-5" />
               <span>Send Custom Request via WhatsApp</span>
@@ -225,7 +225,7 @@ const CustomPosterSection: React.FC = () => {
           {/* ─── Right: How It Works ─── */}
           <div className="space-y-6 lg:pt-4">
             <h3 className="text-xs font-black uppercase tracking-widest text-neutral-500 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-400" /> How It Works
+              <Sparkles className="w-4 h-4 text-amber-400" /> How It Works
             </h3>
 
             {/* Steps */}
@@ -255,8 +255,8 @@ const CustomPosterSection: React.FC = () => {
                 <div key={index} className="group relative flex gap-5 p-5 rounded-xl hover:bg-neutral-800/30 transition-colors duration-300">
                   {/* Step number */}
                   <div className="flex-shrink-0">
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
-                      <span className="text-xs font-black text-purple-400">{item.step}</span>
+                    <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
+                      <span className="text-xs font-black text-amber-400">{item.step}</span>
                     </div>
                     {/* Connector line */}
                     {index < 3 && (

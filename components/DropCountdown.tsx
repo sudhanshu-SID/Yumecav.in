@@ -22,7 +22,7 @@ const DropCountdown: React.FC = () => {
        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
        
        <div className="relative z-10 text-center">
-          <div className="flex items-center justify-center gap-2 text-purple-500 mb-4 animate-pulse">
+          <div className="flex items-center justify-center gap-2 text-amber-500 mb-4 animate-pulse">
              <Clock className="w-4 h-4" />
              <span className="text-xs font-bold tracking-[0.3em] uppercase">Next Drop Incoming</span>
           </div>
@@ -38,7 +38,7 @@ const DropCountdown: React.FC = () => {
                 <span className="block text-[10px] md:text-sm font-medium tracking-widest text-neutral-500 mt-2 uppercase">Mins</span>
              </div>
              <span className="text-neutral-700">:</span>
-             <div className="text-purple-500">
+             <div className="text-amber-500">
                 <span>{String(timeLeft.seconds).padStart(2, '0')}</span>
                 <span className="block text-[10px] md:text-sm font-medium tracking-widest text-neutral-500 mt-2 uppercase">Secs</span>
              </div>

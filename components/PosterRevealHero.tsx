@@ -262,7 +262,7 @@ const PosterRevealHero: React.FC<PosterRevealHeroProps> = ({ shouldLoad = true }
         {/* ── Bottom progress bar ── */}
         <div
           ref={progressBarRef}
-          className="absolute bottom-0 left-0 height-2 bg-purple-500/60 z-30"
+          className="absolute bottom-0 left-0 height-2 bg-amber-500/60 z-30"
           style={{
             height: 2,
             width: '0%',

@@ -226,7 +226,7 @@ const PolicyPage: React.FC<PolicyPageProps> = ({ isOpen, onClose, policyType }) 
         if (match) {
           elements.push(
             <div key={idx} className="flex items-start gap-2 ml-2 my-1">
-              <span className="text-purple-500 mt-1 text-[8px]">◆</span>
+              <span className="text-amber-500 mt-1 text-[8px]">◆</span>
               <p className="text-xs text-neutral-300 leading-relaxed">
                 <strong className="text-white font-bold">{match[1]}</strong>{match[2]}
               </p>
@@ -236,7 +236,7 @@ const PolicyPage: React.FC<PolicyPageProps> = ({ isOpen, onClose, policyType }) 
       } else if (trimmed.startsWith('- ')) {
         elements.push(
           <div key={idx} className="flex items-start gap-2 ml-2 my-1">
-            <span className="text-purple-500 mt-1 text-[8px]">◆</span>
+            <span className="text-amber-500 mt-1 text-[8px]">◆</span>
             <p className="text-xs text-neutral-300 leading-relaxed">{renderInlineBold(trimmed.slice(2))}</p>
           </div>
         );
@@ -246,7 +246,7 @@ const PolicyPage: React.FC<PolicyPageProps> = ({ isOpen, onClose, policyType }) 
         if (num) {
           elements.push(
             <div key={idx} className="flex items-start gap-3 ml-2 my-1.5">
-              <span className="text-purple-500 font-mono text-[10px] font-bold mt-0.5 min-w-[16px]">{num[1]}.</span>
+              <span className="text-amber-500 font-mono text-[10px] font-bold mt-0.5 min-w-[16px]">{num[1]}.</span>
               <p className="text-xs text-neutral-300 leading-relaxed">{renderInlineBold(num[2])}</p>
             </div>
           );
@@ -293,9 +293,9 @@ const PolicyPage: React.FC<PolicyPageProps> = ({ isOpen, onClose, policyType }) 
         {/* Title */}
         <div className="mb-12">
           <h1 className="text-3xl md:text-5xl font-black tracking-tighter mb-3">
-            {policy.title} <span className="text-purple-500">.</span>
+            {policy.title} <span className="text-amber-500">.</span>
           </h1>
-          <div className="h-1 w-16 bg-purple-500" />
+          <div className="h-1 w-16 bg-amber-500" />
         </div>
 
         {/* Content */}

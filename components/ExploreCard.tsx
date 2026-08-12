@@ -12,7 +12,7 @@ const ExploreCard: React.FC<ExploreCardProps> = ({ title, subtitle, onClick, bgI
   return (
     <div 
       onClick={onClick}
-      className="group relative bg-neutral-800 rounded-3xl overflow-hidden shadow-xl cursor-pointer hover:shadow-2xl hover:shadow-purple-900/20 transition-all duration-500 h-full flex flex-col items-center justify-center text-center p-6 border border-white/5 hover:border-purple-500/50"
+      className="group relative bg-neutral-800 rounded-3xl overflow-hidden shadow-xl cursor-pointer hover:shadow-2xl hover:shadow-amber-900/20 transition-all duration-500 h-full flex flex-col items-center justify-center text-center p-6 border border-white/5 hover:border-amber-500/50"
     >
       {/* Optional Background Image with heavy overlay */}
       {bgImage && (
@@ -27,7 +27,7 @@ const ExploreCard: React.FC<ExploreCardProps> = ({ title, subtitle, onClick, bgI
           <ArrowRight className="w-4 h-4 md:w-6 md:h-6" />
         </div>
         
-        <h3 className="text-xl md:text-3xl font-black uppercase tracking-tighter mb-1 md:mb-2 group-hover:text-purple-400 transition-colors leading-none">
+        <h3 className="text-xl md:text-3xl font-black uppercase tracking-tighter mb-1 md:mb-2 group-hover:text-amber-400 transition-colors leading-none">
           {title}
         </h3>
         

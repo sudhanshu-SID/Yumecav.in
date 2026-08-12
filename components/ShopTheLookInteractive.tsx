@@ -33,7 +33,7 @@ const ShopTheLookInteractive: React.FC<ShopTheLookProps> = ({ image, hotspots })
           </div>
           <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-48 bg-black/80 backdrop-blur-md border border-white/20 rounded-xl p-3 opacity-0 group-hover/hotspot:opacity-100 translate-y-2 group-hover/hotspot:translate-y-0 transition-all duration-300 pointer-events-none group-hover/hotspot:pointer-events-auto text-center">
             <h4 className="font-bold text-sm mb-1">{spot.name}</h4>
-            <p className="text-purple-400 text-xs font-bold mb-2">{spot.price}</p>
+            <p className="text-amber-400 text-xs font-bold mb-2">{spot.price}</p>
             <button 
               onClick={(e) => {
               e.stopPropagation();
@@ -52,7 +52,7 @@ const ShopTheLookInteractive: React.FC<ShopTheLookProps> = ({ image, hotspots })
               setIsCartOpen(true);
              }}
 
-              className="text-[10px] uppercase font-bold tracking-wider bg-white text-black px-3 py-1.5 rounded-full hover:bg-purple-500 hover:text-white transition-colors w-full"
+              className="text-[10px] uppercase font-bold tracking-wider bg-white text-black px-3 py-1.5 rounded-full hover:bg-amber-500 hover:text-white transition-colors w-full"
             >
               Get It
             </button>

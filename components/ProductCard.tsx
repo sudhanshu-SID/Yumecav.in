@@ -80,7 +80,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onOrder, compactButt
           <button
             onClick={onOrder}
             aria-label={`Add ${product.name} to Bag`}
-            className={`flex items-center justify-center gap-1.5 md:gap-2 bg-purple-600 hover:bg-purple-500 text-white rounded-lg font-bold transition-colors whitespace-nowrap shadow-lg shadow-purple-900/20 active:scale-95 ${showCompactButton
+            className={`flex items-center justify-center gap-1.5 md:gap-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg font-bold transition-colors whitespace-nowrap shadow-lg shadow-amber-900/20 active:scale-95 ${showCompactButton
                 ? 'px-3 py-1.5 md:px-4 md:py-2 text-[10px] md:text-xs'
                 : 'px-3 py-2 md:px-5 md:py-2.5 text-xs md:text-sm'
               }`}

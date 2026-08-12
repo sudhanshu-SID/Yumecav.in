@@ -97,7 +97,7 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
                 <button
                   key={type.id}
                   onClick={() => setFilterType(type.id)}
-                  className={`flex items-center gap-3 px-4 py-2 md:py-3 rounded-lg text-xs md:text-sm font-bold uppercase tracking-wider transition-all whitespace-nowrap ${filterType === type.id ? 'bg-purple-600 text-white shadow-lg shadow-purple-900/50' : 'bg-white/5 hover:bg-white/10 text-neutral-400 border border-transparent'}`}
+                  className={`flex items-center gap-3 px-4 py-2 md:py-3 rounded-lg text-xs md:text-sm font-bold uppercase tracking-wider transition-all whitespace-nowrap ${filterType === type.id ? 'bg-amber-600 text-white shadow-lg shadow-amber-900/50' : 'bg-white/5 hover:bg-white/10 text-neutral-400 border border-transparent'}`}
                 >
                   <type.icon className="w-4 h-4" />
                   {type.label}
@@ -171,7 +171,7 @@ const CollectionOverlay: React.FC<CollectionOverlayProps> = ({
                <p className="text-lg font-mono uppercase tracking-widest mb-4">No artifacts detected.</p>
                <button 
                 onClick={() => { setFilterCategory('All'); }} 
-                className="px-6 py-2 bg-white/5 hover:bg-white/10 rounded-full text-purple-500 border border-purple-500/30 transition-all text-xs font-bold uppercase tracking-widest"
+                className="px-6 py-2 bg-white/5 hover:bg-white/10 rounded-full text-amber-500 border border-amber-500/30 transition-all text-xs font-bold uppercase tracking-widest"
                >
                  Reset Vibe Filters
                </button>

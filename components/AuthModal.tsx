@@ -134,7 +134,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           <h2 className="text-2xl font-black uppercase tracking-widest text-center">
             {isLogin ? 'ACCESS_MAINFRAME' : 'INITIALIZE_USER'}
           </h2>
-          <p className="text-center text-[10px] text-purple-400 uppercase tracking-widest mt-2 animate-pulse">
+          <p className="text-center text-[10px] text-amber-400 uppercase tracking-widest mt-2 animate-pulse">
             SECURE CONNECTION ESTABLISHED
           </p>
         </div>
@@ -146,13 +146,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           <div className="flex bg-neutral-800 rounded-lg p-1 mb-8">
             <button
               onClick={() => { setAuthMethod('email'); setOtpSent(false); }}
-              className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${authMethod === 'email' ? 'bg-purple-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'}`}
+              className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${authMethod === 'email' ? 'bg-amber-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'}`}
             >
               <Mail className="w-3 h-3" /> Email
             </button>
             <button
               onClick={() => setAuthMethod('phone')}
-              className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${authMethod === 'phone' ? 'bg-purple-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'}`}
+              className={`flex-1 flex items-center justify-center gap-2 py-2 text-xs font-bold uppercase tracking-wider rounded-md transition-all ${authMethod === 'phone' ? 'bg-amber-600 text-white shadow-lg' : 'text-neutral-400 hover:text-white'}`}
             >
               <Phone className="w-3 h-3" /> Phone
             </button>
@@ -176,7 +176,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     required 
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-purple-500 outline-none transition-colors"
+                    className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-amber-500 outline-none transition-colors"
                     placeholder="user@system.com"
                   />
                 </div>
@@ -191,7 +191,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                     required 
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-purple-500 outline-none transition-colors"
+                    className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-amber-500 outline-none transition-colors"
                     placeholder="••••••••"
                   />
                 </div>
@@ -200,7 +200,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               <button 
                 type="submit" 
                 disabled={loading}
-                className="w-full bg-white text-black py-4 rounded-xl font-black uppercase tracking-[0.2em] hover:bg-purple-600 hover:text-white transition-all mt-4 disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full bg-white text-black py-4 rounded-xl font-black uppercase tracking-[0.2em] hover:bg-amber-600 hover:text-white transition-all mt-4 disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? 'PROCESSING...' : isLogin ? 'LOGIN' : 'SIGN UP'}
                 {!loading && <ChevronRight className="w-4 h-4" />}
@@ -224,7 +224,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                         required 
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
-                        className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-purple-500 outline-none transition-colors"
+                        className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-amber-500 outline-none transition-colors"
                         placeholder="10-digit mobile number"
                       />
                     </div>
@@ -233,7 +233,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   <button 
                     type="submit" 
                     disabled={loading}
-                    className="w-full bg-white text-black py-4 rounded-xl font-black uppercase tracking-[0.2em] hover:bg-purple-600 hover:text-white transition-all mt-4 disabled:opacity-50"
+                    className="w-full bg-white text-black py-4 rounded-xl font-black uppercase tracking-[0.2em] hover:bg-amber-600 hover:text-white transition-all mt-4 disabled:opacity-50"
                   >
                     {loading ? 'SENDING...' : 'REQUEST OTP'}
                   </button>
@@ -249,7 +249,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                         required 
                         value={otp}
                         onChange={(e) => setOtp(e.target.value)}
-                        className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-purple-500 outline-none transition-colors tracking-[0.5em] text-center"
+                        className="w-full bg-neutral-950 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-sm font-mono focus:border-amber-500 outline-none transition-colors tracking-[0.5em] text-center"
                         placeholder="••••••"
                         maxLength={6}
                       />
@@ -259,7 +259,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   <button 
                     type="submit" 
                     disabled={loading}
-                    className="w-full bg-white text-black py-4 rounded-xl font-black uppercase tracking-[0.2em] hover:bg-purple-600 hover:text-white transition-all mt-4 disabled:opacity-50"
+                    className="w-full bg-white text-black py-4 rounded-xl font-black uppercase tracking-[0.2em] hover:bg-amber-600 hover:text-white transition-all mt-4 disabled:opacity-50"
                   >
                     {loading ? 'VERIFYING...' : 'VERIFY & LOGIN'}
                   </button>

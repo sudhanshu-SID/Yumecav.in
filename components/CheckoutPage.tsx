@@ -189,13 +189,13 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
           <button onClick={onClose} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-white">
             <ArrowLeft className="w-3 h-3" /> Back_to_Archive
           </button>
-          <div className="text-xl font-black italic">YUME<span className="text-purple-500">CAV</span>_CHECKOUT</div>
+          <div className="text-xl font-black italic">YUME<span className="text-amber-500">CAV</span>_CHECKOUT</div>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <form onSubmit={handlePayment} className="space-y-6">
             <div className="flex items-center gap-4 mb-8">
-               <Package className="w-6 h-6 text-purple-500" />
+               <Package className="w-6 h-6 text-amber-500" />
                <h2 className="text-3xl font-black uppercase tracking-tighter">Shipping Logistics</h2>
             </div>
             
@@ -206,16 +206,16 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
             )}
 
             <div className="space-y-4">
-              <input required placeholder="FULL NAME" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.name} onChange={e => setDetails({...details, name: e.target.value})} />
-              <input required type="email" placeholder="EMAIL" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.email} onChange={e => setDetails({...details, email: e.target.value})} />
+              <input required placeholder="FULL NAME" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-amber-500 outline-none" value={details.name} onChange={e => setDetails({...details, name: e.target.value})} />
+              <input required type="email" placeholder="EMAIL" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-amber-500 outline-none" value={details.email} onChange={e => setDetails({...details, email: e.target.value})} />
               <div className="grid grid-cols-2 gap-4">
-                <input required placeholder="PHONE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.phone} onChange={e => setDetails({...details, phone: e.target.value})} />
-                <input required placeholder="PINCODE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.pincode} onChange={e => setDetails({...details, pincode: e.target.value})} />
+                <input required placeholder="PHONE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-amber-500 outline-none" value={details.phone} onChange={e => setDetails({...details, phone: e.target.value})} />
+                <input required placeholder="PINCODE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-amber-500 outline-none" value={details.pincode} onChange={e => setDetails({...details, pincode: e.target.value})} />
               </div>
-              <textarea required placeholder="COMPLETE ADDRESS" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none min-h-[120px]" value={details.address} onChange={e => setDetails({...details, address: e.target.value})} />
+              <textarea required placeholder="COMPLETE ADDRESS" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-amber-500 outline-none min-h-[120px]" value={details.address} onChange={e => setDetails({...details, address: e.target.value})} />
               <div className="grid grid-cols-2 gap-4">
-                <input required placeholder="CITY" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.city} onChange={e => setDetails({...details, city: e.target.value})} />
-                <input required placeholder="STATE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-purple-500 outline-none" value={details.state} onChange={e => setDetails({...details, state: e.target.value})} />
+                <input required placeholder="CITY" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-amber-500 outline-none" value={details.city} onChange={e => setDetails({...details, city: e.target.value})} />
+                <input required placeholder="STATE" className="w-full bg-neutral-900 border border-white/10 rounded-xl p-4 text-xs font-black tracking-widest uppercase focus:border-amber-500 outline-none" value={details.state} onChange={e => setDetails({...details, state: e.target.value})} />
               </div>
             </div>
 
@@ -230,19 +230,19 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
                   onClick={() => setPaymentMethod('prepaid')}
                   className={`relative p-4 rounded-xl border-2 transition-all duration-300 text-left ${
                     paymentMethod === 'prepaid'
-                      ? 'border-purple-500 bg-purple-500/10 shadow-[0_0_20px_rgba(168,85,247,0.15)]'
+                      ? 'border-amber-500 bg-amber-500/10 shadow-[0_0_20px_rgba(168,85,247,0.15)]'
                       : 'border-white/10 bg-neutral-900 hover:border-white/20'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
-                    <CreditCard className={`w-5 h-5 ${paymentMethod === 'prepaid' ? 'text-purple-400' : 'text-neutral-500'}`} />
+                    <CreditCard className={`w-5 h-5 ${paymentMethod === 'prepaid' ? 'text-amber-400' : 'text-neutral-500'}`} />
                     <span className="text-xs font-black uppercase tracking-widest">Online</span>
                   </div>
                   <p className="text-[10px] text-neutral-400 leading-relaxed">
                     UPI, Cards, Net Banking
                   </p>
                   {paymentMethod === 'prepaid' && (
-                    <div className="absolute top-3 right-3 w-3 h-3 bg-purple-500 rounded-full animate-pulse"></div>
+                    <div className="absolute top-3 right-3 w-3 h-3 bg-amber-500 rounded-full animate-pulse"></div>
                   )}
                 </button>
 
@@ -283,7 +283,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
             <button type="submit" disabled={loading} className={`w-full py-6 rounded-2xl font-black uppercase tracking-[0.2em] transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
               paymentMethod === 'cod' 
                 ? 'bg-amber-500 text-black hover:bg-amber-400' 
-                : 'bg-white text-black hover:bg-purple-600 hover:text-white'
+                : 'bg-white text-black hover:bg-amber-600 hover:text-white'
             }`}>
               {loading 
                 ? 'PROCESSING...' 
@@ -318,7 +318,7 @@ const CheckoutPage: React.FC<CheckoutPageProps> = ({ isOpen, onClose, cartItems,
             </div>
             <div className="border-t border-white/10 pt-6 flex justify-between items-end">
                <span className="text-xs font-black uppercase tracking-widest">Total Manifest</span>
-               <span className="text-3xl font-black tracking-tighter text-purple-500">{formatPrice(finalTotal)}</span>
+               <span className="text-3xl font-black tracking-tighter text-amber-500">{formatPrice(finalTotal)}</span>
             </div>
           </div>
         </div>

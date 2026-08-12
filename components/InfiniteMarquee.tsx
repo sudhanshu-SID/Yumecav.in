@@ -7,7 +7,7 @@ interface InfiniteMarqueeProps {
 
 const InfiniteMarquee: React.FC<InfiniteMarqueeProps> = ({ text, reverse = false }) => {
   return (
-    <div className="bg-purple-600 text-black py-3 overflow-hidden whitespace-nowrap border-y border-black">
+    <div className="bg-amber-600 text-black py-3 overflow-hidden whitespace-nowrap border-y border-black">
       <div className={`inline-flex animate-marquee ${reverse ? 'flex-row-reverse' : ''}`}>
         {[...Array(6)].map((_, i) => (
           <span key={i} className="text-sm md:text-base font-black tracking-widest uppercase mx-4">

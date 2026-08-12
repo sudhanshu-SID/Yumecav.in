@@ -63,7 +63,7 @@ const SearchCommandPalette: React.FC<SearchCommandPaletteProps> = ({ isOpen, onC
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <button onClick={onClose} className="p-1 hover:text-purple-500 transition-colors">
+          <button onClick={onClose} className="p-1 hover:text-amber-500 transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -78,7 +78,7 @@ const SearchCommandPalette: React.FC<SearchCommandPaletteProps> = ({ isOpen, onC
                    <button 
                     key={tag} 
                     onClick={() => setQuery(tag)}
-                    className="px-3 py-1 bg-white/5 hover:bg-white/10 rounded-full border border-white/5 hover:border-purple-500/50 transition-all text-xs"
+                    className="px-3 py-1 bg-white/5 hover:bg-white/10 rounded-full border border-white/5 hover:border-amber-500/50 transition-all text-xs"
                    >
                      {tag}
                    </button>
@@ -99,13 +99,13 @@ const SearchCommandPalette: React.FC<SearchCommandPaletteProps> = ({ isOpen, onC
               <div className="flex-1">
                 <h4 className="font-bold text-sm text-white">{product.name}</h4>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-[10px] uppercase tracking-wider bg-purple-900/30 text-purple-400 px-1.5 py-0.5 rounded">{product.category}</span>
+                  <span className="text-[10px] uppercase tracking-wider bg-amber-900/30 text-amber-400 px-1.5 py-0.5 rounded">{product.category}</span>
                   <span className="text-xs text-neutral-500">{product.type}</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity">
                 <span className="font-mono text-sm">₹{product.price}</span>
-                <ArrowRight className="w-4 h-4 text-purple-500" />
+                <ArrowRight className="w-4 h-4 text-amber-500" />
               </div>
             </div>
           ))}

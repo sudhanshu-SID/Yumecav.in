@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Search, Grid, ShoppingCart, User as UserIcon, Package } from 'lucide-react';
+import { Menu, X, Search, Grid, ShoppingCart, User as UserIcon, Package, Sun, Moon } from 'lucide-react';
 import { useCart } from '../CartContext';
 import { useAuth } from '../AuthContext';
 import AuthModal from './AuthModal';
@@ -22,6 +22,24 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
   0
 );
 
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  });
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prevTheme => (prevTheme === 'dark' ? 'light' : 'dark'));
+  };
+
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -39,8 +57,8 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
       <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-neutral-900/90 backdrop-blur-md py-4 border-b border-white/10' : 'bg-transparent py-6'}`}>
         <div className="container mx-auto px-6 flex justify-between items-center">
           <div className="text-2xl font-black tracking-tighter italic relative group cursor-pointer">
-            <span className="inline-block" style={{ animation: 'logoGlow 3s ease-in-out infinite' }}>YUME</span><span className="text-purple-500 inline-block" style={{ animation: 'logoPulse 2.5s ease-in-out infinite' }}>CAV</span>
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
+            <span className="inline-block" style={{ animation: 'logoGlow 3s ease-in-out infinite' }}>YUME</span><span className="text-amber-500 inline-block" style={{ animation: 'logoPulse 2.5s ease-in-out infinite' }}>CAV</span>
+            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-500 transition-all duration-300 group-hover:w-full"></span>
             <style>{`
               @keyframes logoPulse {
                 0%, 100% { text-shadow: 0 0 0px rgba(168,85,247,0); }
@@ -55,24 +73,32 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
           
           <div className="hidden md:flex space-x-8 text-sm font-medium tracking-widest uppercase items-center">
             {/* Added Explore Collection trigger */}
-            <button onClick={onOpenCollection} className="hover:text-purple-400 transition-colors relative group flex items-center gap-2">
+            <button onClick={onOpenCollection} className="hover:text-amber-400 transition-colors relative group flex items-center gap-2">
               <Grid className="w-4 h-4" />
               Explore
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-500 transition-all duration-300 group-hover:w-full"></span>
             </button>
 
             {['Drops', 'Data-Bank'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="hover:text-purple-400 transition-colors relative group">
+              <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="hover:text-amber-400 transition-colors relative group">
                 {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-amber-500 transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
             
             <div className="w-px h-6 bg-white/20 mx-2"></div>
 
             <button 
+              onClick={toggleTheme}
+              className="group hover:text-amber-500 transition-colors p-1"
+              aria-label="Toggle Theme"
+            >
+              {theme === 'dark' ? <Sun className="w-5 h-5 group-hover:scale-110 transition-transform" /> : <Moon className="w-5 h-5 group-hover:scale-110 transition-transform" />}
+            </button>
+
+            <button 
               onClick={onOpenSearch}
-              className="group hover:text-purple-500 transition-colors p-1"
+              className="group hover:text-amber-500 transition-colors p-1"
               aria-label="Search"
             >
               <Search className="w-5 h-5 group-hover:scale-110 transition-transform" />
@@ -82,11 +108,11 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
             <div className="relative">
               <button 
                 onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : setIsAuthModalOpen(true)}
-                className="group hover:text-purple-500 transition-colors p-1"
+                className="group hover:text-amber-500 transition-colors p-1"
                 aria-label="Account"
                 title={user ? "Account" : "Login"}
               >
-                <UserIcon className={`w-5 h-5 group-hover:scale-110 transition-transform ${user ? 'text-purple-500' : ''}`} />
+                <UserIcon className={`w-5 h-5 group-hover:scale-110 transition-transform ${user ? 'text-amber-500' : ''}`} />
               </button>
 
               {/* User Dropdown Menu */}
@@ -96,7 +122,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
                     onClick={() => { setIsUserMenuOpen(false); onOpenOrders(); }}
                     className="w-full px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest hover:bg-white/5 transition-colors flex items-center gap-2"
                   >
-                    <Package className="w-3.5 h-3.5 text-purple-500" /> My Orders
+                    <Package className="w-3.5 h-3.5 text-amber-500" /> My Orders
                   </button>
                   <div className="h-px bg-white/5" />
                   <button 
@@ -111,10 +137,10 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
 
             <button 
               onClick= {() => setIsCartOpen(true)}
-              className="relative group hover:text-purple-500 transition-colors p-1 js-cart-icon"
+              className="relative group hover:text-amber-500 transition-colors p-1 js-cart-icon"
               aria-label="Cart"
             >
-              <ShoppingCart className={`w-5 h-5 ${cartCount > 0 ? 'fill-purple-500 text-purple-500' : ''} group-hover:scale-110 transition-transform`} />
+              <ShoppingCart className={`w-5 h-5 ${cartCount > 0 ? 'fill-amber-500 text-amber-500' : ''} group-hover:scale-110 transition-transform`} />
               {cartCount > 0 && (
               <span className="absolute -top-1 -right-1 w-3 h-3 bg-white text-black text-[9px] font-bold flex items-center justify-center rounded-full">
               {cartCount}
@@ -124,7 +150,11 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
           </div>
 
           <div className="flex items-center gap-6 md:hidden">
-             <button onClick={onOpenSearch} aria-label="Search" className="text-white hover:text-purple-500 transition-colors">
+             <button onClick={toggleTheme} aria-label="Toggle Theme" className="text-white hover:text-amber-500 transition-colors">
+               {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+             </button>
+             
+             <button onClick={onOpenSearch} aria-label="Search" className="text-white hover:text-amber-500 transition-colors">
                <Search className="w-5 h-5" />
              </button>
              
@@ -132,11 +162,11 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
              <div className="relative">
                <button 
                   onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : setIsAuthModalOpen(true)}
-                  className="text-white hover:text-purple-500 transition-colors"
+                  className="text-white hover:text-amber-500 transition-colors"
                   aria-label={user ? "Account" : "Login"}
                   title={user ? "Account" : "Login"}
                 >
-                 <UserIcon className={`w-5 h-5 ${user ? 'text-purple-500' : ''}`} />
+                 <UserIcon className={`w-5 h-5 ${user ? 'text-amber-500' : ''}`} />
                </button>
 
                {/* User Dropdown Menu Mobile */}
@@ -146,7 +176,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
                      onClick={() => { setIsUserMenuOpen(false); onOpenOrders(); }}
                      className="w-full px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest hover:bg-white/5 transition-colors flex items-center gap-2"
                    >
-                     <Package className="w-3.5 h-3.5 text-purple-500" /> My Orders
+                     <Package className="w-3.5 h-3.5 text-amber-500" /> My Orders
                    </button>
                    <div className="h-px bg-white/5" />
                    <button 
@@ -162,16 +192,16 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
              <button 
                 onClick={() => setIsCartOpen(true)}
                 aria-label="Cart"
-                className="relative text-white hover:text-purple-500 transition-colors js-cart-icon"
+                className="relative text-white hover:text-amber-500 transition-colors js-cart-icon"
               >
-              <ShoppingCart className={`w-5 h-5 ${cartCount > 0 ? 'fill-purple-500 text-purple-500' : ''}`} />
+              <ShoppingCart className={`w-5 h-5 ${cartCount > 0 ? 'fill-amber-500 text-amber-500' : ''}`} />
               {cartCount > 0 && (
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-white text-black text-[9px] font-bold flex items-center justify-center rounded-full">
                   {cartCount}
                 </span>
               )}
             </button>
-            <button aria-label="Toggle Menu" className="text-white hover:text-purple-500 transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <button aria-label="Toggle Menu" className="text-white hover:text-amber-500 transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               {isMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
@@ -181,11 +211,11 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="fixed inset-0 z-40 bg-neutral-900 flex flex-col justify-center items-center space-y-8 animate-fade-in">
-          <button onClick={() => { setIsMenuOpen(false); onOpenCollection(); }} className="text-2xl font-bold uppercase tracking-widest hover:text-purple-500 transition-colors flex items-center gap-3">
+          <button onClick={() => { setIsMenuOpen(false); onOpenCollection(); }} className="text-2xl font-bold uppercase tracking-widest hover:text-amber-500 transition-colors flex items-center gap-3">
              <Grid className="w-6 h-6" /> Explore
           </button>
           {['Drops', 'Data-Bank'].map((item) => (
-            <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} onClick={() => setIsMenuOpen(false)} className="text-2xl font-bold uppercase tracking-widest hover:text-purple-500 transition-colors">
+            <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} onClick={() => setIsMenuOpen(false)} className="text-2xl font-bold uppercase tracking-widest hover:text-amber-500 transition-colors">
               {item}
             </a>
           ))}

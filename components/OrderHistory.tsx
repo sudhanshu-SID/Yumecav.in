@@ -149,15 +149,15 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
           <button onClick={onClose} className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-white transition-colors">
             <ArrowLeft className="w-3 h-3" /> Back
           </button>
-          <div className="text-xl font-black italic">YUME<span className="text-purple-500">CAV</span>_ORDERS</div>
+          <div className="text-xl font-black italic">YUME<span className="text-amber-500">CAV</span>_ORDERS</div>
         </header>
 
         {/* User Info */}
         {user && (
           <div className="mb-10 p-6 bg-neutral-900/50 rounded-2xl border border-white/5">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-purple-600/20 rounded-xl border border-purple-500/30 flex items-center justify-center">
-                <ShoppingBag className="w-6 h-6 text-purple-500" />
+              <div className="w-12 h-12 bg-amber-600/20 rounded-xl border border-amber-500/30 flex items-center justify-center">
+                <ShoppingBag className="w-6 h-6 text-amber-500" />
               </div>
               <div>
                 <p className="text-xs font-black uppercase tracking-widest text-neutral-500">Logged in as</p>
@@ -165,7 +165,7 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
               </div>
               <div className="ml-auto text-right">
                 <p className="text-xs font-black uppercase tracking-widest text-neutral-500">Total Orders</p>
-                <p className="text-2xl font-black text-purple-500">{orders.length}</p>
+                <p className="text-2xl font-black text-amber-500">{orders.length}</p>
               </div>
             </div>
           </div>
@@ -174,7 +174,7 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
         {/* Content */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 opacity-40">
-            <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mb-4" />
+            <div className="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mb-4" />
             <p className="text-xs font-black uppercase tracking-widest">Loading orders...</p>
           </div>
         ) : error ? (
@@ -186,7 +186,7 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
             <Package className="w-12 h-12 mb-4 stroke-1" />
             <p className="font-black uppercase tracking-[0.3em] text-xs mb-2">No Orders Yet</p>
             <p className="text-neutral-500 text-xs">Your order history will appear here</p>
-            <button onClick={onClose} className="mt-6 text-[10px] text-purple-500 border-b border-purple-500 uppercase font-black tracking-widest pb-1">
+            <button onClick={onClose} className="mt-6 text-[10px] text-amber-500 border-b border-amber-500 uppercase font-black tracking-widest pb-1">
               Start Shopping
             </button>
           </div>
@@ -231,7 +231,7 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="text-lg font-black tracking-tighter text-purple-500">
+                      <span className="text-lg font-black tracking-tighter text-amber-500">
                         {formatPrice(order.total_amount)}
                       </span>
                       {isExpanded ? <ChevronUp className="w-4 h-4 text-neutral-500" /> : <ChevronDown className="w-4 h-4 text-neutral-500" />}
@@ -262,7 +262,7 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                         </div>
                         <div>
                           <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest mb-2">Order ID</p>
-                          <p className="text-xs font-bold text-purple-400">YMC-{String(order.order_number || 0).padStart(5, '0')}</p>
+                          <p className="text-xs font-bold text-amber-400">YMC-{String(order.order_number || 0).padStart(5, '0')}</p>
                           {order.paid_at && (
                             <p className="text-[10px] text-green-400 mt-1">Paid: {formatDate(order.paid_at)}</p>
                           )}
@@ -280,7 +280,7 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                               <button
                                 onClick={(e) => { e.stopPropagation(); trackOrder(order.order_number); }}
                                 disabled={trackingLoading === order.order_number}
-                                className="text-[9px] font-black uppercase tracking-widest text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                                className="text-[9px] font-black uppercase tracking-widest text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1.5 disabled:opacity-50"
                               >
                                 {trackingLoading === order.order_number ? (
                                   <><Loader2 className="w-3 h-3 animate-spin" /> Tracking...</>
@@ -325,7 +325,7 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                                 <div className="absolute top-3 left-[12.5%] right-[12.5%] h-0.5 bg-neutral-700 rounded-full z-0" />
                                 {/* Active progress line */}
                                 <div 
-                                  className="absolute top-3 left-[12.5%] h-0.5 bg-purple-500 rounded-full z-0 transition-all duration-700"
+                                  className="absolute top-3 left-[12.5%] h-0.5 bg-amber-500 rounded-full z-0 transition-all duration-700"
                                   style={{ width: `${Math.max(0, ((getShippingStep(order.shipping_status) - 1) / (TRACKING_STEPS.length - 1)) * 75)}%` }}
                                 />
                                 {/* Step circles — on top of the line */}
@@ -337,13 +337,13 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                                     <div key={step} className="flex flex-col items-center flex-1 relative z-10">
                                       <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[8px] font-black border-2 transition-all duration-500 ${
                                         isActive 
-                                          ? 'bg-purple-500 border-purple-500 text-white' 
+                                          ? 'bg-amber-500 border-amber-500 text-white' 
                                           : 'bg-neutral-800 border-neutral-600 text-neutral-500'
-                                      } ${isCurrent ? 'ring-2 ring-purple-500/30 ring-offset-2 ring-offset-neutral-900' : ''}`}>
+                                      } ${isCurrent ? 'ring-2 ring-amber-500/30 ring-offset-2 ring-offset-neutral-900' : ''}`}>
                                         {isActive ? '✓' : idx + 1}
                                       </div>
                                       <p className={`text-[8px] font-black uppercase tracking-wider mt-1.5 ${
-                                        isActive ? 'text-purple-400' : 'text-neutral-600'
+                                        isActive ? 'text-amber-400' : 'text-neutral-600'
                                       }`}>{step}</p>
                                     </div>
                                   );
@@ -368,14 +368,14 @@ const OrderHistory: React.FC<OrderHistoryProps> = ({ isOpen, onClose }) => {
                               <div className="flex items-center justify-between mb-3">
                                 <p className="text-[9px] text-neutral-500 font-black uppercase tracking-widest">Live Tracking Updates</p>
                                 {orderTracking.tracking?.etd && (
-                                  <p className="text-[9px] text-purple-400 font-bold">ETA: {orderTracking.tracking.etd}</p>
+                                  <p className="text-[9px] text-amber-400 font-bold">ETA: {orderTracking.tracking.etd}</p>
                                 )}
                               </div>
                               {orderTracking.tracking?.activities && orderTracking.tracking.activities.length > 0 ? (
                                 <div className="space-y-2 max-h-48 overflow-y-auto no-scrollbar">
                                   {orderTracking.tracking.activities.slice(0, 10).map((activity: any, idx: number) => (
                                     <div key={idx} className="flex items-start gap-3 text-[10px]">
-                                      <div className={`w-1.5 h-1.5 rounded-full mt-1 flex-shrink-0 ${idx === 0 ? 'bg-green-400' : 'bg-purple-500'}`} />
+                                      <div className={`w-1.5 h-1.5 rounded-full mt-1 flex-shrink-0 ${idx === 0 ? 'bg-green-400' : 'bg-amber-500'}`} />
                                       <div>
                                         <p className="font-bold text-neutral-300">{activity.status}</p>
                                         <p className="text-neutral-500">{activity.location} · {activity.date}</p>

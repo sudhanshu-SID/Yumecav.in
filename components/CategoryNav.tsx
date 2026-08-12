@@ -41,9 +41,9 @@ const categories = [
     label: 'Abstract',
     icon: Palette,
     description: 'Art & Architecture',
-    accent: 'from-purple-500/25 to-purple-600/5',
-    border: 'border-purple-500/15 hover:border-purple-500/40',
-    iconColor: 'text-purple-400',
+    accent: 'from-amber-500/25 to-amber-600/5',
+    border: 'border-amber-500/15 hover:border-amber-500/40',
+    iconColor: 'text-amber-400',
     size: 'col-span-1 row-span-1',
   },
   {
@@ -72,7 +72,7 @@ const categories = [
     icon: Sparkles,
     description: 'Full Collection',
     accent: 'from-white/10 to-white/5',
-    border: 'border-white/10 hover:border-purple-500/40',
+    border: 'border-white/10 hover:border-amber-500/40',
     iconColor: 'text-white',
     size: 'col-span-1 row-span-1',
   },
@@ -92,12 +92,12 @@ const CategoryNav: React.FC<CategoryNavProps> = ({ onOpenCollection }) => {
   return (
     <section className="py-16 bg-neutral-900 relative overflow-hidden">
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-900/5 rounded-full blur-[100px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
+      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-amber-900/5 rounded-full blur-[100px] pointer-events-none translate-x-1/3 -translate-y-1/3"></div>
 
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="mb-10">
-          <h2 className="text-xs font-bold tracking-[0.3em] text-purple-500 mb-3 uppercase">Quick Access</h2>
+          <h2 className="text-xs font-bold tracking-[0.3em] text-amber-500 mb-3 uppercase">Quick Access</h2>
           <p className="text-2xl md:text-4xl font-black tracking-tighter uppercase">Browse by Category</p>
         </div>
 

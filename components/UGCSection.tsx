@@ -14,7 +14,7 @@ const UGCCard: React.FC<UGCCardProps> = ({ post, height }) => (
      <img src={post.img} alt={post.user} className="w-full h-full object-cover grayscale contrast-125 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-110" />
      
      {/* Scanner Line (Only on hover) */}
-     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/10 to-transparent translate-y-[-100%] group-hover:translate-y-[100%] transition-transform duration-1000 z-10 pointer-events-none"></div>
+     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-amber-500/10 to-transparent translate-y-[-100%] group-hover:translate-y-[100%] transition-transform duration-1000 z-10 pointer-events-none"></div>
 
      {/* Static Overlay (Always visible) */}
      <div className="absolute top-4 left-4 z-20">
@@ -30,7 +30,7 @@ const UGCCard: React.FC<UGCCardProps> = ({ post, height }) => (
      <div className="absolute bottom-0 left-0 w-full p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
         <div className="flex justify-between items-end">
            <div>
-              <p className="text-purple-400 text-xs font-bold tracking-widest mb-1">{post.user}</p>
+              <p className="text-amber-400 text-xs font-bold tracking-widest mb-1">{post.user}</p>
               <p className="text-white font-bold text-lg leading-none">{post.product}</p>
            </div>
            <span className="text-neutral-500 text-[10px] font-mono">{post.time}</span>
@@ -79,12 +79,12 @@ const UGCSection: React.FC = () => {
              {/* Join Card */}
              <div className="bg-neutral-900 h-[200px] flex items-center justify-center border border-white/10 rounded-2xl p-6 text-center group cursor-pointer hover:bg-neutral-800 transition-colors relative overflow-hidden">
                 <div className="relative z-10">
-                   <Instagram className="w-8 h-8 mx-auto mb-4 text-purple-500 group-hover:scale-110 transition-transform" />
+                   <Instagram className="w-8 h-8 mx-auto mb-4 text-amber-500 group-hover:scale-110 transition-transform" />
                    <h3 className="font-bold uppercase tracking-widest text-sm">Join the Cult</h3>
                    <p className="text-xs text-neutral-500 mt-2">Tag @YUMECAV to be featured</p>
                 </div>
                 {/* Decorative background for join card */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-purple-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 bg-gradient-to-tr from-amber-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
              </div>
              <UGCCard post={UGC_POSTS[4]} height="h-[300px]" />
           </div>
