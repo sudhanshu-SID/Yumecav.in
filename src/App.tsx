@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useRef, useEffect } from 'react';
 import { Layers, Image as ImageIcon, ChevronRight } from 'lucide-react';
 import { NOISE_SVG_DATA_URI, STICKERS, POSTERS, LOOKBOOKS } from './data';
 import { useCart } from './cart/CartContext';
@@ -8,7 +8,6 @@ import { flyToCart } from './cart/cartAnimation';
 // Components
 import CustomCursor from './layout/CustomCursor';
 import Navbar from './layout/Navbar';
-import PosterRevealHero from './home/PosterRevealHero';
 import HeroSection from './home/HeroSection';
 import InfiniteMarquee from './home/InfiniteMarquee';
 import DropCountdown from './home/DropCountdown';
@@ -22,24 +21,31 @@ import AboutUs from './home/AboutUs';
 import CategoryNav from './catalog/CategoryNav';
 import CustomPosterSection from './home/CustomPosterSection';
 import Footer from './layout/Footer';
-import PolicyPage from './pages/PolicyPage';
-import ContactPage from './pages/ContactPage';
-import SearchCommandPalette from './catalog/SearchCommandPalette';
-import CollectionOverlay from './catalog/CollectionOverlay';
-import CheckoutPage from './checkout/CheckoutPage';
-import OrderHistory from './orders/OrderHistory';
-import OrderSuccess from './orders/OrderSuccess';
-import { CartDrawer } from './cart/CartDrawer';
 
+const PosterRevealHero = lazy(() => import('./home/PosterRevealHero'));
+const SearchCommandPalette = lazy(() => import('./catalog/SearchCommandPalette'));
+const CollectionOverlay = lazy(() => import('./catalog/CollectionOverlay'));
+const CheckoutPage = lazy(() => import('./checkout/CheckoutPage'));
+const OrderHistory = lazy(() => import('./orders/OrderHistory'));
+const OrderSuccess = lazy(() => import('./orders/OrderSuccess'));
+const PolicyPage = lazy(() => import('./pages/PolicyPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const CartDrawer = lazy(() =>
+  import('./cart/CartDrawer').then(({ CartDrawer: Component }) => ({ default: Component }))
+);
 
 const App: React.FC = () => {
   
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [hasOpenedSearch, setHasOpenedSearch] = useState(false);
   const [isCollectionOpen, setIsCollectionOpen] = useState(false);
+  const [hasOpenedCollection, setHasOpenedCollection] = useState(false);
   const [collectionInitialType, setCollectionInitialType] = useState('All');
-  const { addToCart, cartItems, setIsCartOpen, clearCart } = useCart();
+  const { addToCart, cartItems, isCartOpen, clearCart } = useCart();
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [hasOpenedCheckout, setHasOpenedCheckout] = useState(false);
   const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(false);
+  const [hasOpenedOrderHistory, setHasOpenedOrderHistory] = useState(false);
   const [orderSuccessData, setOrderSuccessData] = useState<{ orderId: string; amount: number; items: { name: string; quantity: number }[] } | null>(null);
   const [activePolicyPage, setActivePolicyPage] = useState<'terms' | 'privacy' | 'refund' | 'shipping' | null>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -76,8 +82,24 @@ const App: React.FC = () => {
   const featuredPosters = POSTERS.slice(0, 12);
 
   const openCollection = (type: string) => {
+    setHasOpenedCollection(true);
     setCollectionInitialType(type);
     setIsCollectionOpen(true);
+  };
+
+  const openSearch = () => {
+    setHasOpenedSearch(true);
+    setIsSearchOpen(true);
+  };
+
+  const openOrderHistory = () => {
+    setHasOpenedOrderHistory(true);
+    setIsOrderHistoryOpen(true);
+  };
+
+  const openCheckout = () => {
+    setHasOpenedCheckout(true);
+    setIsCheckoutOpen(true);
   };
 
   return (
@@ -93,46 +115,56 @@ const App: React.FC = () => {
 
       {/* --- Navigation --- */}
       <Navbar 
-        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenSearch={openSearch}
         onOpenCollection={() => openCollection('All')}
-        onOpenOrders={() => setIsOrderHistoryOpen(true)}
+        onOpenOrders={openOrderHistory}
       />
 
       {/* --- Overlays --- */}
-      
-      <SearchCommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      <CollectionOverlay 
-        isOpen={isCollectionOpen} 
-        onClose={() => setIsCollectionOpen(false)} 
-        initialType={collectionInitialType}
-      />
-
-      {/* --- Cart Drawer --- */}
-       <CartDrawer onCheckout={() => setIsCheckoutOpen(true)} />
-
-       <CheckoutPage
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        cartItems={cartItems}
-        onSuccess={(data) => { clearCart(); setIsCheckoutOpen(false); setOrderSuccessData(data); }}
-      />
-
-      <OrderSuccess
-        isOpen={orderSuccessData !== null}
-        onClose={() => setOrderSuccessData(null)}
-        orderDetails={orderSuccessData}
-      />
-
-      <OrderHistory
-        isOpen={isOrderHistoryOpen}
-        onClose={() => setIsOrderHistoryOpen(false)}
-      />
-
-      <PolicyPage
-        isOpen={activePolicyPage !== null}
-        onClose={() => setActivePolicyPage(null)}
-        policyType={activePolicyPage || 'terms'}
-      />
+      <Suspense fallback={null}>
+        {hasOpenedSearch && (
+          <SearchCommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+        )}
+        {hasOpenedCollection && (
+          <CollectionOverlay
+            isOpen={isCollectionOpen}
+            onClose={() => setIsCollectionOpen(false)}
+            initialType={collectionInitialType}
+          />
+        )}
+        {isCartOpen && <CartDrawer onCheckout={openCheckout} />}
+        {hasOpenedCheckout && (
+          <CheckoutPage
+            isOpen={isCheckoutOpen}
+            onClose={() => setIsCheckoutOpen(false)}
+            cartItems={cartItems}
+            onSuccess={(data) => { clearCart(); setIsCheckoutOpen(false); setOrderSuccessData(data); }}
+          />
+        )}
+        {orderSuccessData !== null && (
+          <OrderSuccess
+            isOpen
+            onClose={() => setOrderSuccessData(null)}
+            orderDetails={orderSuccessData}
+          />
+        )}
+        {hasOpenedOrderHistory && (
+          <OrderHistory
+            isOpen={isOrderHistoryOpen}
+            onClose={() => setIsOrderHistoryOpen(false)}
+          />
+        )}
+        {activePolicyPage !== null && (
+          <PolicyPage
+            isOpen
+            onClose={() => setActivePolicyPage(null)}
+            policyType={activePolicyPage}
+          />
+        )}
+        {isContactOpen && (
+          <ContactPage isOpen onClose={() => setIsContactOpen(false)} />
+        )}
+      </Suspense>
 
       {/* --- Main Document Landmark --- */}
       <main>
@@ -266,8 +298,14 @@ const App: React.FC = () => {
         <InfiniteMarquee text="EST 2024 • DESIGNED BY THE IDEAL FIRM • MANUFACTURED ON EARTH • FUTURE READY • YUMECAV •" reverse />
 
         {/* --- Cinematic Poster Reveal (lazy-loaded) --- */}
-        <div ref={posterSectionRef}>
-          <PosterRevealHero shouldLoad={shouldLoadPoster} />
+        <div id="poster-reveal" ref={posterSectionRef}>
+          {shouldLoadPoster ? (
+            <Suspense fallback={<div aria-hidden="true" className="bg-black" style={{ height: '400vh' }} />}>
+              <PosterRevealHero shouldLoad />
+            </Suspense>
+          ) : (
+            <div aria-hidden="true" className="bg-black" style={{ height: '400vh' }} />
+          )}
         </div>
 
         {/* --- About Us --- */}
@@ -287,10 +325,6 @@ const App: React.FC = () => {
         onOpenContact={() => setIsContactOpen(true)}
       />
 
-      <ContactPage
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
     </div>
   );
 };

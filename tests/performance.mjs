@@ -34,8 +34,11 @@ try {
     console.log(width, stats);
     assert.ok(stats.styled && !stats.overflow && stats.bytes < 4000000);
     assert.equal(frames.size, 0);
+    await page.locator('#poster-reveal').evaluate(element =>
+      element.scrollIntoView({ block: 'start', behavior: 'instant' })
+    );
     const poster = page.getByAltText('Poster Reveal Animation');
-    await poster.evaluate(img => img.parentElement.parentElement.scrollIntoView({ behavior: 'instant' }));
+    await poster.waitFor();
     await page.waitForFunction(() => document.querySelector('img[alt="Poster Reveal Animation"]').naturalWidth > 0);
     await page.waitForTimeout(1400);
     console.log('Frames requested at rest:', frames.size);

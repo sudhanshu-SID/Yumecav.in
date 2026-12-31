@@ -1,4 +1,3 @@
-import gsap from 'gsap';
 import { playCartSwoosh } from './audioEffects';
 
 export const flyToCart = (event: React.MouseEvent, imgSrc: string) => {
@@ -41,22 +40,23 @@ export const flyToCart = (event: React.MouseEvent, imgSrc: string) => {
   const distanceX = targetRect.left - startX + 15;
   const distanceY = targetRect.top - startY + 15;
 
-  gsap.to(clone, {
-    x: distanceX,
-    y: distanceY,
-    ease: "power2.inOut",
-    duration: 0.6,
-    scale: 0.1,
-    opacity: 0.1,
-    onComplete: () => {
-      // Clean up the clone from the DOM
-      clone.remove();
-      
-      // 5. Visual confirmation pulse on the primary Cart Icon when the item "lands"
-      gsap.fromTo(visibleCartIcon, 
-        { scale: 1 },
-        { scale: 1.3, duration: 0.15, yoyo: true, repeat: 1, ease: "power1.inOut" }
-      );
-    }
-  });
+  const flight = clone.animate(
+    [
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(${distanceX}px, ${distanceY}px) scale(0.1)`, opacity: 0.1 },
+    ],
+    { duration: 600, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+  );
+
+  flight.onfinish = () => {
+    clone.remove();
+    visibleCartIcon.animate(
+      [
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.3)', offset: 0.5 },
+        { transform: 'scale(1)' },
+      ],
+      { duration: 300, easing: 'ease-in-out' }
+    );
+  };
 };

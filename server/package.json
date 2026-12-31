@@ -15,8 +15,11 @@
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
-    "firebase-admin": "^13.7.0",
-    "nodemailer": "^8.0.1",
+    "firebase-admin": "^14.7.0",
+    "nodemailer": "^11.4.1",
     "razorpay": "^2.9.6"
+  },
+  "overrides": {
+    "@firebase/util": "1.14.0"
   }
 }

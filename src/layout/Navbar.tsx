@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { lazy, Suspense, useState, useEffect } from 'react';
 import { Menu, X, Search, Grid, ShoppingCart, User as UserIcon, Package, Sun, Moon } from 'lucide-react';
 import { useCart } from '../cart/CartContext';
 import { useAuth } from '../auth/AuthContext';
-import AuthModal from '../auth/AuthModal';
+
+const AuthModal = lazy(() => import('../auth/AuthModal'));
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -13,6 +14,7 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenOrders }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [hasOpenedAuthModal, setHasOpenedAuthModal] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { cartItems, setIsCartOpen } = useCart();
@@ -38,6 +40,11 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
 
   const toggleTheme = () => {
     setTheme(prevTheme => (prevTheme === 'dark' ? 'light' : 'dark'));
+  };
+
+  const openAuthModal = () => {
+    setHasOpenedAuthModal(true);
+    setIsAuthModalOpen(true);
   };
 
 
@@ -107,7 +114,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
             {/* Auth Button */}
             <div className="relative">
               <button 
-                onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : setIsAuthModalOpen(true)}
+                onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : openAuthModal()}
                 className="group hover:text-amber-500 transition-colors p-1"
                 aria-label="Account"
                 title={user ? "Account" : "Login"}
@@ -161,7 +168,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
              {/* Auth Button Mobile */}
              <div className="relative">
                <button 
-                  onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : setIsAuthModalOpen(true)}
+                  onClick={() => user ? setIsUserMenuOpen(!isUserMenuOpen) : openAuthModal()}
                   className="text-white hover:text-amber-500 transition-colors"
                   aria-label={user ? "Account" : "Login"}
                   title={user ? "Account" : "Login"}
@@ -223,7 +230,11 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenCollection, onOpenO
       )}
 
       {/* Auth Modal */}
-      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
+      {hasOpenedAuthModal && (
+        <Suspense fallback={null}>
+          <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 };
