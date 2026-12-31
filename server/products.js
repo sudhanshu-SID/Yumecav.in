@@ -1,6 +1,6 @@
 // Product Price Map — The Backend's source of truth for product prices.
 // This prevents frontend price manipulation.
-// Keep these IDs in sync with your frontend constants.ts
+// Keep these IDs in sync with src/data/stickers.ts and src/data/posters.ts
 
 // --- Default Package Dimensions (update with exact values later) ---
 // weight in kg, length/breadth/height in cm

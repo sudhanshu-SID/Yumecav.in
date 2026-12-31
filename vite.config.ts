@@ -6,6 +6,7 @@ export default defineConfig({
   base: '/', // Use absolute root for Vercel/Standard deployments
   server: {
     port: 3000,
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/**', '**/firebase-service-account*.json'] },
     host: true, // Listen on all local IPs to allow testing from the network
   },
   build: {

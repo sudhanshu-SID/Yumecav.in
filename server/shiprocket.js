@@ -16,8 +16,6 @@ async function getShiprocketToken() {
     return shiprocketToken;
   }
 
-  console.log('🔑 Attempting Shiprocket login with email:', process.env.SHIPROCKET_EMAIL);
-
   const response = await fetch('https://apiv2.shiprocket.in/v1/external/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -30,8 +28,6 @@ async function getShiprocketToken() {
   const data = await response.json();
 
   if (!response.ok || !data.token) {
-    console.error('❌ Shiprocket auth failed. Status:', response.status);
-    console.error('❌ Shiprocket auth response:', JSON.stringify(data, null, 2));
     throw new Error('SHIPROCKET_AUTH_FAILED');
   }
 
@@ -39,7 +35,6 @@ async function getShiprocketToken() {
   // Shiprocket tokens are valid for 10 days, refresh after 9
   tokenExpiry = Date.now() + (9 * 24 * 60 * 60 * 1000);
 
-  console.log('🚚 Shiprocket token obtained successfully');
   return shiprocketToken;
 }
 
@@ -97,8 +92,6 @@ async function createShiprocketOrder({
     weight: packageDimensions.weight,
   };
 
-  console.log('📦 Sending Shiprocket order payload:', JSON.stringify(orderPayload, null, 2));
-
   const response = await fetch('https://apiv2.shiprocket.in/v1/external/orders/create/adhoc', {
     method: 'POST',
     headers: {
@@ -110,18 +103,12 @@ async function createShiprocketOrder({
 
   const data = await response.json();
 
-  // Log FULL response for debugging
-  console.log('📦 Shiprocket create order response status:', response.status);
-  console.log('📦 Shiprocket create order response body:', JSON.stringify(data, null, 2));
-
   if (!response.ok) {
-    console.error('❌ Shiprocket order creation failed:', JSON.stringify(data));
-    throw new Error(`SHIPROCKET_ORDER_FAILED: ${data.message || JSON.stringify(data)}`);
+    throw new Error('SHIPROCKET_ORDER_FAILED');
   }
 
   // Validate we actually got the expected fields
   if (!data.order_id && !data.shiprocket_order_id) {
-    console.error('❌ Shiprocket returned 200 but no order_id in response:', JSON.stringify(data));
     throw new Error(`SHIPROCKET_NO_ORDER_ID: Response did not contain order_id`);
   }
 
@@ -132,8 +119,6 @@ async function createShiprocketOrder({
     courierName: data.courier_name || data.courier_company_name || null,
     status: data.status || 'NEW',
   };
-
-  console.log(`🚚 Shiprocket order created successfully:`, JSON.stringify(result, null, 2));
 
   return result;
 }
@@ -158,7 +143,6 @@ async function trackShipment(shiprocketOrderId) {
   const data = await response.json();
 
   if (!response.ok) {
-    console.error('Shiprocket tracking failed:', data);
     return null;
   }
 
@@ -185,7 +169,6 @@ async function trackShipment(shiprocketOrderId) {
       })),
     };
   } catch (err) {
-    console.error('Error normalizing Shiprocket tracking data:', err.message);
     return null;
   }
 }

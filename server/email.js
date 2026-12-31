@@ -95,9 +95,9 @@ async function sendOrderConfirmationEmail({ email, name, orderId, items, totalAm
 
   try {
     await transporter.sendMail(mailOptions);
-    console.log(`✉️  Confirmation email sent to ${email}`);
+
   } catch (error) {
-    console.error('Email send error:', error.message);
+    console.error('Email delivery failed');
     // Don't throw — email failure shouldn't block payment success
   }
 }
